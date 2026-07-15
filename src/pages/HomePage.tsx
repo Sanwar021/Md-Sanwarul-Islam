@@ -18,8 +18,9 @@ const expertiseItems = [
 
 export default function HomePage() {
   return (
-    <>
+    <div className="home-page">
       <section className="reference-home-hero">
+        <div className="home-hero-atmosphere" aria-hidden="true" />
         <div className="reference-hero-grid">
           <img className="reference-portrait" src="/Rectangle3.png" alt="Md Sanwarul Islam" loading="eager" decoding="async" />
           <div className="reference-hero-copy">
@@ -42,6 +43,6 @@ export default function HomePage() {
       <section className="section warm"><div className="container"><div className="section-heading"><div><span className="eyebrow">Engineering</span><h2>Projects beyond the paper</h2></div><Link className="text-link" to="/projects">Explore projects <ArrowRight /></Link></div><div className="project-preview-grid">{projects.slice(0, 3).map((project, i) => <article className={`project-preview${project.featured ? " is-live" : ""}`} key={project.title}><div className="project-preview-image"><img src={project.image} alt={`${project.title} project preview`} loading="lazy" decoding="async" /><span>0{i + 1}</span>{project.featured && <b className="preview-live-badge"><i aria-hidden="true" /> Live</b>}</div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.stack.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div>{project.liveUrl && <a className="preview-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">View live project <ArrowUpRight /></a>}</article>)}</div></div></section>
 
       <section className="section capability-section"><div className="container capability-grid"><div><span className="eyebrow">Core capabilities</span><h2>From research question to working system.</h2><p>I combine academic methodology with practical engineering to produce work that is measurable, reproducible, and useful.</p></div><div className="capability-list"><div><Microscope /><span><strong>Research design</strong>Literature review, experimentation, and rigorous evaluation</span></div><div><BrainCircuit /><span><strong>AI development</strong>Deep learning, computer vision, and explainable models</span></div><div><Database /><span><strong>Data products</strong>Analytics workflows, APIs, dashboards, and deployment</span></div></div></div></section>
-    </>
+    </div>
   );
 }

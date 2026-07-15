@@ -4,6 +4,8 @@ import {
   BookOpen,
   BrainCircuit,
   BriefcaseBusiness,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   CodeXml,
   Database,
@@ -16,7 +18,9 @@ import {
   Sprout,
   Users,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import Chatbot from "../components/Chatbot";
 import { links } from "../data/portfolio";
 
 const email = "sanwarislam84193@gmail.com";
@@ -100,27 +104,207 @@ const highlights = [
   { value: "3+", label: "Years of research", detail: "Building AI and machine-learning solutions since 2022." },
 ];
 
+const graduationChapters = [
+  {
+    number: "01",
+    title: "A beginning unlike any other",
+    paragraphs: [
+      "I began my university journey during the COVID-19 pandemic, when every class, group project, and new friendship started through a screen. I arrived uncertain about what to do or where the road would lead, but that unfamiliar beginning became the start of something truly special.",
+      "Slowly, online introductions became genuine friendships. A small group of us stayed together through the years, built a lasting bond, and helped one another through every challenge. I remain deeply grateful for their constant support.",
+    ],
+  },
+  {
+    number: "02",
+    title: "Finding my way forward",
+    paragraphs: [
+      "The early years were demanding. I struggled to understand how to study effectively, manage everything, and move closer to my ambitions. After a long period of uncertainty, I found my rhythm in my third year.",
+      "That was my turning point. I began taking ownership of my path, managing challenges independently, and finally seeing the results of consistent hard work. The experience taught me that progress is rarely immediate, but perseverance can transform uncertainty into direction.",
+    ],
+  },
+  {
+    number: "03",
+    title: "Leadership, service & community",
+    paragraphs: [
+      "University life became especially meaningful through student clubs. I started as an online member of the Programming Club, later served the English Club as Treasurer and Sub-Executive, and then found a new creative and leadership journey in the Telecommunications Club.",
+      "I joined the Telecommunications Club as a photographer, advanced to Sub-Executive in Event Management, and later became Event Coordinator of the 16th Executive Panel. The certificates and awards were meaningful, but the people, lessons, and shared memories remain the most valuable part of that journey.",
+    ],
+  },
+];
+
+const convocationMoments = [
+  {
+    image: "/convocation-2026.jpg",
+    alt: "Md Sanwarul Islam at his 2026 East West University convocation holding his degree certificate",
+    eyebrow: "Convocation · 2026",
+    title: "A milestone earned at East West University.",
+    caption: "In 2026, I proudly celebrated my convocation at East West University—the joyful culmination of an undergraduate journey shaped by persistence, growth, and gratitude.",
+  },
+  {
+    image: "/convocation-friends.jpg",
+    alt: "Md Sanwarul Islam with two close friends from his East West University journey",
+    eyebrow: "Friendship · EWU",
+    title: "The friends who always stood beside me.",
+    caption: "Through every challenge and celebration of university life, these two friends remained by my side. Their friendship made my EWU journey stronger, warmer, and truly unforgettable.",
+  },
+  {
+    image: "/convocation-mother.jpg",
+    alt: "Md Sanwarul Islam's mother lovingly placing his graduation cap on his head",
+    eyebrow: "A mother’s blessing",
+    title: "The proudest hands placed the cap.",
+    caption: "With happiness in her eyes, my mother placed the graduation cap on my head—a quiet, beautiful moment filled with her love, prayers, sacrifice, and pride.",
+  },
+  {
+    image: "/graduation-gallery-img_8446.jpg",
+    alt: "Md Sanwarul Islam playfully holding his graduation cap in front of his face",
+    eyebrow: "Portrait · Playful spirit",
+    title: "The graduate behind the cap.",
+    caption: "A playful pause in the middle of a meaningful day—one eye on the camera, the cap in hand, and a future full of possibilities waiting just beyond the frame.",
+  },
+  {
+    image: "/graduation-gallery-img_9359.jpg",
+    alt: "Md Sanwarul Islam wearing his East West University graduation gown against a blue backdrop",
+    eyebrow: "Portrait · Quiet pride",
+    title: "Stepping into the moment with gratitude.",
+    caption: "Wearing the EWU gown carried the weight of every demanding semester and every lesson learned—a simple portrait of a milestone earned with patience and persistence.",
+  },
+  {
+    image: "/graduation-gallery-img_9360.jpg",
+    alt: "Md Sanwarul Islam in his graduation gown looking thoughtfully away from the camera",
+    eyebrow: "Portrait · Reflection",
+    title: "A calm frame before the celebration.",
+    caption: "Between the excitement and photographs came a quiet moment to reflect on how far the journey had come and how much remained possible ahead.",
+  },
+  {
+    image: "/graduation-gallery-img_9362.jpg",
+    alt: "Profile portrait of Md Sanwarul Islam in his graduation gown against a blue backdrop",
+    eyebrow: "Portrait · Looking ahead",
+    title: "Turning toward the next chapter.",
+    caption: "Graduation closes one chapter, but it also asks where the next path will lead. This moment holds that sense of direction, ambition, and readiness for what comes next.",
+  },
+  {
+    image: "/graduation-gallery-img_9388.jpg",
+    alt: "Md Sanwarul Islam in cap and graduation gown standing against the brick architecture of East West University",
+    eyebrow: "Campus · Final chapter",
+    title: "Among the walls that shaped the journey.",
+    caption: "The familiar brickwork of campus became the backdrop to a final student portrait—a place connected to years of learning, challenges, friendships, and unforgettable memories.",
+  },
+  {
+    image: "/graduation-gallery-img_9464.jpg",
+    alt: "Md Sanwarul Islam posing in his graduation gown with the EWU emblem visible",
+    eyebrow: "Portrait · Earned moment",
+    title: "Wearing the achievement with pride.",
+    caption: "The graduation gown and EWU emblem represent more than a ceremony; they carry the discipline, resilience, and personal growth that made this day possible.",
+  },
+  {
+    image: "/graduation-gallery-img_9502.jpg",
+    alt: "Md Sanwarul Islam standing thoughtfully beside a sunlit brick wall in his graduation gown",
+    eyebrow: "Campus · In reflection",
+    title: "A pause between the memories.",
+    caption: "In the warm campus light, this quiet portrait captures a reflective pause—looking back with gratitude while preparing to move confidently forward.",
+  },
+  {
+    image: "/graduation-gallery-img_9528.jpg",
+    alt: "Md Sanwarul Islam in graduation cap, gown, and sunglasses standing in a sunlit East West University corridor",
+    eyebrow: "Campus · Celebration",
+    title: "Walking proudly through a familiar place.",
+    caption: "A confident graduation-day portrait in the corridors of EWU, where ordinary university spaces became part of an extraordinary personal milestone.",
+  },
+  {
+    image: "/graduation-gallery-img_9538.jpg",
+    alt: "Md Sanwarul Islam holding his graduation cap outdoors on the East West University campus",
+    eyebrow: "Campus · Achievement",
+    title: "Holding close what the journey represents.",
+    caption: "With the graduation cap held close, this portrait honors the effort behind the achievement and the memories that will always remain connected to East West University.",
+  },
+  {
+    image: "/graduation-gallery-img_9558.jpg",
+    alt: "Md Sanwarul Islam wearing sunglasses and holding his graduation cap in a sunlit campus corridor",
+    eyebrow: "Campus · New beginning",
+    title: "Standing in the light of what comes next.",
+    caption: "Sunlight, confidence, and a graduation cap in hand—an image of accomplishment that also feels like the first frame of a new professional journey.",
+  },
+  {
+    image: "/graduation-gallery-img_9463-2.jpg",
+    alt: "Md Sanwarul Islam seated in his graduation gown beside flowers, his cap, and an East West University bag",
+    eyebrow: "Details · A day remembered",
+    title: "Flowers, sunlight, and a chapter completed.",
+    caption: "A quiet scene of graduation-day details: flowers, the cap, the EWU name, and the afternoon light coming together in one warm memory of a journey completed.",
+  },
+];
+
+const clubMoments = [
+  {
+    image: "/club-journey-event-coordinator.jpg",
+    alt: "East West University Telecommunications Club 16th Executive Panel event coordinator poster for Md Sanwarul Islam",
+    eyebrow: "EWUTC - 16th Panel",
+    title: "From passion to responsibility.",
+    caption: "My club journey began in 2021 and grew into one of the most defining parts of my university life. From the first steps of participation to representing the 16th Executive Panel as Event Coordinator, this journey taught me leadership, teamwork, and accountability.",
+  },
+  {
+    image: "/club-journey-team-energy.jpg",
+    alt: "Md Sanwarul Islam celebrating with East West University Telecommunications Club teammates",
+    eyebrow: "Team spirit",
+    title: "The energy that made every event possible.",
+    caption: "Behind every successful club event was a team full of energy, pressure, laughter, and late-night effort. These moments remind me how powerful a committed group can be when everyone works for the same goal.",
+  },
+  {
+    image: "/club-journey-ewutc-family.jpg",
+    alt: "East West University Telecommunications Club members gathered together at an event",
+    eyebrow: "Club family",
+    title: "A community that became family.",
+    caption: "The Telecommunications Club gave me more than roles and certificates. It gave me people, memories, confidence, and a place where I learned how to serve a community with sincerity.",
+  },
+  {
+    image: "/club-journey-event-moments.jpg",
+    alt: "Md Sanwarul Islam standing with fellow East West University Telecommunications Club event members",
+    eyebrow: "Event leadership",
+    title: "Growing through every responsibility.",
+    caption: "I first received the role of Photography Associate Executive, then continued growing through event management until becoming Event Coordinator. Each responsibility shaped my confidence and helped me become more professional.",
+  },
+];
+
 export default function AboutPage() {
+  const [activeMoment, setActiveMoment] = useState(0);
+  const [activeClubMoment, setActiveClubMoment] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActiveMoment((current) => (current + 1) % convocationMoments.length), 5500);
+    return () => window.clearInterval(timer);
+  }, [activeMoment]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActiveClubMoment((current) => (current + 1) % clubMoments.length), 5200);
+    return () => window.clearInterval(timer);
+  }, [activeClubMoment]);
+
+  const showPreviousMoment = () => setActiveMoment((current) => (current - 1 + convocationMoments.length) % convocationMoments.length);
+  const showNextMoment = () => setActiveMoment((current) => (current + 1) % convocationMoments.length);
+  const showPreviousClubMoment = () => setActiveClubMoment((current) => (current - 1 + clubMoments.length) % clubMoments.length);
+  const showNextClubMoment = () => setActiveClubMoment((current) => (current + 1) % clubMoments.length);
+
   return (
     <div className="about-page">
       <section className="about-profile-hero">
         <div className="container about-profile-grid">
+          <div className="about-profile-visual reveal delay-1">
+            <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt="Md Sanwarul Islam" loading="eager" decoding="async" /></div>
+          </div>
           <div className="about-profile-copy reveal">
             <span className="eyebrow light">Researcher · Developer · Data professional</span>
-            <h1>Building intelligent systems with purpose.</h1>
-            <p className="about-hero-lead">I&rsquo;m Md Sanwarul Islam, a software engineer and AI researcher connecting academic inquiry with practical technology across medical imaging, agriculture, and data-driven products.</p>
-            <div className="about-hero-meta"><span><MapPin /> Dhaka, Bangladesh</span><span><BriefcaseBusiness /> Software Engineer</span></div>
-            <div className="about-hero-actions">
-              <Link className="button about-primary" to="/research">View research <ArrowRight /></Link>
-              <Link className="button about-outline" to="/publications">Publications</Link>
-              <Link className="button about-outline" to="/projects">Projects</Link>
-              <a className="button about-contact" href={`mailto:${email}`}><Mail /> Contact me</a>
+            <h1>Md Sanwarul Islam</h1>
+            <p className="about-hero-role">Data Scientist, Researcher, Developer<br />&amp; Event Planner</p>
+            <div className="about-hero-bio">
+              <p>Dynamic researcher and programmer with expertise in deep learning, data analysis, and AI development. An award-winning contributor passionate about solving real-world problems with artificial intelligence.</p>
+              <p>I&rsquo;m a Computer Science and Engineering graduate from East West University. My work includes an award-winning medical image analysis project using 3D CNNs.</p>
+              <p>Since 2022, I&rsquo;ve developed AI solutions for healthcare and agriculture, published research papers, and organized technology events connecting students with industry professionals.</p>
             </div>
-          </div>
-          <div className="about-profile-visual reveal delay-1">
-            <div className="about-profile-frame"><img src="/Rectangle3.png" alt="Md Sanwarul Islam" loading="eager" decoding="async" /></div>
-            <div className="about-availability"><span /> Open to research collaboration</div>
-            <div className="about-image-note"><strong>AI / ML</strong><span>Research & engineering</span></div>
+            <div className="about-hero-socials">
+              <a href={links.scholar} target="_blank" rel="noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a>
+              <a href={links.github} target="_blank" rel="noreferrer"><img src="/Rectangle10.png" alt="" /><span>GitHub</span></a>
+              <a href={links.linkedin} target="_blank" rel="noreferrer"><img src="/Rectangle9.png" alt="" /><span>LinkedIn</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -131,6 +315,20 @@ export default function AboutPage() {
           <div><strong>1</strong><span>Best paper award</span></div>
           <div><strong>3+</strong><span>Years in AI research</span></div>
           <div><strong>9</strong><span>Listed publications</span></div>
+        </div>
+      </section>
+
+      <section className="section cream about-journey-section">
+        <div className="container">
+          <div className="section-heading"><div><span className="eyebrow">Professional journey</span><h2>Education, research & experience</h2></div><p className="about-heading-note">A path shaped by academic research, community leadership, and production software development.</p></div>
+          <div className="about-journey">
+            {milestones.map(({ icon: Icon, ...item }) => (
+              <article className="about-journey-item" key={`${item.period}-${item.title}`}>
+                <time>{item.period}</time><span className="about-journey-icon"><Icon /></span>
+                <div><h3>{item.title}</h3><p className="about-organization">{item.organization}</p><p>{item.description}</p>{item.link && <a href={item.link} target="_blank" rel="noreferrer">View organization <ExternalLink /></a>}</div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -150,16 +348,107 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section cream about-journey-section">
+      <section className="section graduation-story" aria-labelledby="graduation-story-title">
         <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">Professional journey</span><h2>Education, research & experience</h2></div><p className="about-heading-note">A path shaped by academic research, community leadership, and production software development.</p></div>
-          <div className="about-journey">
-            {milestones.map(({ icon: Icon, ...item }) => (
-              <article className="about-journey-item" key={`${item.period}-${item.title}`}>
-                <time>{item.period}</time><span className="about-journey-icon"><Icon /></span>
-                <div><h3>{item.title}</h3><p className="about-organization">{item.organization}</p><p>{item.description}</p>{item.link && <a href={item.link} target="_blank" rel="noreferrer">View organization <ExternalLink /></a>}</div>
-              </article>
-            ))}
+          <div className="graduation-story-heading reveal">
+            <div>
+              <span className="eyebrow">A defining chapter</span>
+              <h2 id="graduation-story-title">From uncertainty<br />to achievement.</h2>
+            </div>
+            <p>First of all, Alhamdulillah for everything. I have successfully completed my undergraduate journey at East West University, earning a Bachelor of Science in Computer Science and Engineering.</p>
+          </div>
+
+          <div className="graduation-feature reveal delay-1">
+            <figure className="graduation-photo">
+              <img src="/graduation-east-west-university.jpg" alt="Md Sanwarul Islam receiving his graduation certificate at East West University" loading="lazy" decoding="async" />
+              <figcaption><span>East West University</span><strong>B.Sc. in Computer Science &amp; Engineering</strong></figcaption>
+            </figure>
+            <div className="graduation-quote">
+              <span className="graduation-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote>I am leaving this university with a lifetime of memories, and a part of me will always belong to this place.</blockquote>
+              <div><span>2021 — 2025</span><strong>Undergraduate journey</strong></div>
+            </div>
+          </div>
+
+          <div className="graduation-narrative">
+            <aside className="graduation-index">
+              <span className="eyebrow">The journey</span>
+              <p>Four years shaped by resilience, friendship, service, and gratitude.</p>
+              <div className="graduation-index-stats">
+                <div><strong>03</strong><span>Student clubs</span></div>
+                <div><strong>02</strong><span>National events</span></div>
+                <div><strong>16th</strong><span>Executive panel</span></div>
+              </div>
+            </aside>
+            <div className="graduation-chapters">
+              {graduationChapters.map((chapter) => (
+                <article key={chapter.number}>
+                  <span>{chapter.number}</span>
+                  <div><h3>{chapter.title}</h3>{chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="graduation-event-grid">
+            <article>
+              <span className="graduation-card-kicker">Major event · 01</span>
+              <h3>National Entrepreneur Summit</h3>
+              <time dateTime="2023-12-10">10 December 2023</time>
+            </article>
+            <article>
+              <span className="graduation-card-kicker">Major event · 02</span>
+              <h3>National Telco Warfare</h3>
+              <time dateTime="2024-12-23">23 December 2024</time>
+            </article>
+            <div className="graduation-event-note">
+              <Award aria-hidden="true" />
+              <p>Two landmark events delivered successfully with a team I will always be proud of.</p>
+            </div>
+          </div>
+
+          <div className="convocation-carousel" aria-roledescription="carousel" aria-label="Convocation memories">
+            <div className="convocation-carousel-stage">
+              {convocationMoments.map((moment, index) => (
+                <article className={`convocation-slide${index === activeMoment ? " active" : ""}`} key={moment.image} aria-hidden={index !== activeMoment}>
+                  <div className="convocation-slide-media">
+                    <img className="convocation-slide-backdrop" src={moment.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                    <img className="convocation-slide-image" src={moment.image} alt={moment.alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                  </div>
+                  <div className="convocation-slide-copy">
+                    <span className="convocation-slide-number">{String(index + 1).padStart(2, "0")} / {String(convocationMoments.length).padStart(2, "0")}</span>
+                    <div>
+                      <span className="eyebrow light">{moment.eyebrow}</span>
+                      <h3>{moment.title}</h3>
+                      <p>{moment.caption}</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="convocation-carousel-controls">
+              <div className="convocation-carousel-dots" aria-label="Choose a convocation memory">
+                {convocationMoments.map((moment, index) => (
+                  <button className={index === activeMoment ? "active" : ""} type="button" key={moment.image} onClick={() => setActiveMoment(index)} aria-label={`Show slide ${index + 1}: ${moment.title}`} aria-current={index === activeMoment ? "true" : undefined}><span /></button>
+                ))}
+              </div>
+              <div className="convocation-carousel-arrows">
+                <button type="button" onClick={showPreviousMoment} aria-label="Show previous convocation memory"><ChevronLeft /></button>
+                <button type="button" onClick={showNextMoment} aria-label="Show next convocation memory"><ChevronRight /></button>
+              </div>
+            </div>
+          </div>
+
+          <div className="graduation-gratitude">
+            <div className="graduation-gratitude-title">
+              <span className="eyebrow light">With gratitude</span>
+              <h2>To those who showed me the way.</h2>
+            </div>
+            <div className="graduation-gratitude-copy">
+              <p>I am especially thankful to <strong>Dr. Raihan Ul Islam</strong>, <strong>Dr. Mohammad Manzurul Alam</strong>, and <strong>Dr. Ahmed Wasif Reza</strong> for their kindness, support, and guidance. Their teaching, knowledge, and experience inspired me and helped me find the right path toward better results.</p>
+              <p>To every teacher and friend who stood beside me: thank you. I hope the bonds we built will continue far beyond university. If I made mistakes along the way, knowingly or unknowingly, I sincerely ask for forgiveness and wish everyone a happy and successful life.</p>
+              <div className="graduation-signoff"><span>Forever grateful.</span><strong>Thank you, EWU.</strong></div>
+            </div>
           </div>
         </div>
       </section>
@@ -189,6 +478,52 @@ export default function AboutPage() {
 
       <section className="about-goal-band"><div className="container about-goal-grid"><div><span className="eyebrow light">Looking ahead</span><h2>Research that earns trust. Technology that improves lives.</h2></div><div><p>I aim to deepen my work in responsible AI, medical intelligence, and data science while collaborating with researchers and engineering teams on meaningful, high-impact problems.</p><a className="button light" href={`mailto:${email}`}>Start a conversation <ArrowRight /></a></div></div></section>
 
+      <section className="section club-journey-section" aria-labelledby="club-journey-title">
+        <div className="container">
+          <div className="club-journey-header">
+            <div>
+              <span className="eyebrow">Club journey</span>
+              <h2 id="club-journey-title">A chapter of leadership, teamwork & memories.</h2>
+            </div>
+            <div className="club-journey-story">
+              <p>My club journey started in 2021, and it became one of the most meaningful parts of my university life. I began with a passion for photography, first earning the role of Photography Associate Executive, where I learned to observe events closely, capture moments, and support the team from behind the lens.</p>
+              <p>Later, I moved deeper into event management and grew into the role of Event Coordinator. That journey taught me how to manage pressure, communicate with people, lead with responsibility, and work with a team toward something bigger than myself.</p>
+            </div>
+          </div>
+
+          <div className="club-journey-carousel" aria-roledescription="carousel" aria-label="Club journey memories">
+            <div className="club-journey-stage">
+              {clubMoments.map((moment, index) => (
+                <article className={`club-journey-slide${index === activeClubMoment ? " active" : ""}`} key={moment.image} aria-hidden={index !== activeClubMoment}>
+                  <div className="club-journey-media">
+                    <img src={moment.image} alt={moment.alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                  </div>
+                  <div className="club-journey-copy">
+                    <span className="club-journey-count">{String(index + 1).padStart(2, "0")} / {String(clubMoments.length).padStart(2, "0")}</span>
+                    <div>
+                      <span className="eyebrow light">{moment.eyebrow}</span>
+                      <h3>{moment.title}</h3>
+                      <p>{moment.caption}</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="club-journey-controls">
+              <div className="club-journey-dots" aria-label="Choose a club memory">
+                {clubMoments.map((moment, index) => (
+                  <button className={index === activeClubMoment ? "active" : ""} type="button" key={moment.image} onClick={() => setActiveClubMoment(index)} aria-label={`Show club memory ${index + 1}: ${moment.title}`} aria-current={index === activeClubMoment ? "true" : undefined}><span /></button>
+                ))}
+              </div>
+              <div className="club-journey-arrows">
+                <button type="button" onClick={showPreviousClubMoment} aria-label="Show previous club memory"><ChevronLeft /></button>
+                <button type="button" onClick={showNextClubMoment} aria-label="Show next club memory"><ChevronRight /></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section about-connect-section">
         <div className="container"><div className="section-heading"><div><span className="eyebrow">Professional network</span><h2>Connect & collaborate</h2></div></div><div className="about-connect-grid">
           <a href={links.scholar} target="_blank" rel="noreferrer"><GraduationCap /><span><strong>Google Scholar</strong><small>Publications and academic profile</small></span><ExternalLink /></a>
@@ -197,6 +532,7 @@ export default function AboutPage() {
           <a href={`mailto:${email}`}><Mail /><span><strong>Email</strong><small>{email}</small></span><ArrowRight /></a>
         </div></div>
       </section>
+      <Chatbot />
     </div>
   );
 }
