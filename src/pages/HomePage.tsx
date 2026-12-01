@@ -13,7 +13,7 @@ const expertiseItems = [
   [String(publications.length), "Publications"],
   ["Computer", "Vision"],
   ["AI/ML", "Engineer"],
-  ["Green ML", "Sustainable AI"],
+  ["Green ML", "Sustainable Computing"],
 ];
 
 export default function HomePage() {
@@ -25,6 +25,7 @@ export default function HomePage() {
           <img className="reference-portrait" src="/Rectangle3.png" alt={profile.name} sizes="(max-width: 820px) 88vw, (max-width: 1180px) 410px, 440px" loading="eager" decoding="async" />
           <div className="reference-hero-copy">
             <h1>{profile.name}</h1>
+            <p className="identity-aka">{profile.akaText}</p>
             <p className="reference-role">{profile.headline}</p>
             <div className="reference-bio">{profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             <div className="reference-socials"><a href={links.scholar} target="_blank" rel="noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a><a href={links.github} target="_blank" rel="noreferrer"><img src="/Rectangle10.png" alt="" /><span>GitHub</span></a><a href={links.linkedin} target="_blank" rel="noreferrer"><img src="/Rectangle9.png" alt="" /><span>LinkedIn</span></a></div>

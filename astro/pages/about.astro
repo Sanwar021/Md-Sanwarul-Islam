@@ -1,43 +1,23 @@
 ---
 import Layout from "../Layout.astro";
 import AboutPage from "../../src/pages/AboutPage";
-import { profile, publications, siteUrl, verifiedProfiles } from "../../src/data/portfolio";
+import { personJsonLd, profile, publications, siteUrl } from "../../src/data/portfolio";
 
-const description = `About ${profile.name}: B.Sc. in CSE from East West University, ${publications.length} IEEE & Springer publications, Best Paper Award co-author, and AI/ML engineer.`;
+const description = `About Md. Sanwarul Islam (Sanwar Islam), an AI/ML engineer and researcher in Bangladesh with a BSc in CSE from East West University, ICDMIS 2024 Best Paper Award recognition, and ${publications.length} Springer and IEEE publications.`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "@id": `${siteUrl}/about#profilepage`,
   url: `${siteUrl}/about`,
-  name: `About ${profile.name}`,
+  name: `About ${profile.name} (Sanwar Islam)`,
   description,
-  mainEntity: {
-    "@type": "Person",
-    "@id": `${siteUrl}/#person`,
-    name: profile.name,
-    alternateName: profile.alternateName,
-    url: `${siteUrl}/`,
-    mainEntityOfPage: `${siteUrl}/about`,
-    image: `${siteUrl}/graduation-gallery-img_9464.jpg`,
-    jobTitle: profile.headline,
-    description: profile.shortBio,
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "East West University",
-    },
-    worksFor: {
-      "@type": "Organization",
-      name: profile.employer.name,
-      url: profile.employer.url,
-    },
-    sameAs: verifiedProfiles,
-    knowsAbout: profile.knowsAbout,
-  },
+  inLanguage: "en",
+  mainEntity: personJsonLd,
 };
 ---
 <Layout
-  title={`About ${profile.name} | ${profile.headline}`}
+  title={`About ${profile.name} (Sanwar Islam) — ${profile.headline}`}
   description={description}
   ogType="profile"
   ogImage="/graduation-gallery-img_9464.jpg"

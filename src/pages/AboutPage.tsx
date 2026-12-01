@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
   BookOpen,
   BrainCircuit,
@@ -10,9 +11,9 @@ import {
   CodeXml,
   Database,
   ExternalLink,
+  Globe,
   GraduationCap,
   Mail,
-  MapPin,
   Microscope,
   Pause,
   Play,
@@ -47,8 +48,8 @@ const milestones = [
   {
     period: "2024",
     icon: Award,
-    title: "Springer ICDMIS Best Paper Award",
-    organization: "International Conference on Data Mining and Information Security",
+    title: "ICDMIS 2024 Best Paper Award",
+    organization: "East West University · Springer ICDMIS",
     description: "Co-authored the award-winning research “Prediction of Glioblastoma Using 3D-CNN.”",
     link: links.award,
   },
@@ -77,8 +78,8 @@ const milestones = [
 ];
 
 const researchInterests = [
-  { icon: BrainCircuit, title: "Sustainable & Green ML", text: "Energy-aware machine learning, efficient inference, and responsible AI systems." },
-  { icon: Database, title: "Data Science", text: "Data preparation, statistical analysis, visualization, and evidence-led forecasting." },
+  { icon: BrainCircuit, title: "Green ML & Sustainable Computing", text: "Energy-aware Green Machine Learning, efficient inference, and responsible AI systems." },
+  { icon: Database, title: "Artificial Intelligence & ML", text: "Machine learning, data preparation, forecasting, and evidence-led predictive analytics." },
   { icon: Microscope, title: "Medical AI", text: "Volumetric medical-image analysis and assistive workflows for accessible healthcare." },
   { icon: ScanSearch, title: "Computer Vision", text: "CNN and transfer-learning systems for visual classification and interpretation." },
   { icon: Sprout, title: "AI for Agriculture", text: "Early crop-disease detection and data-driven support for precision agriculture." },
@@ -305,8 +306,9 @@ export default function AboutPage() {
             <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt={profile.name} sizes="(max-width: 820px) 88vw, (max-width: 1120px) 360px, 440px" loading="eager" decoding="async" /></div>
           </div>
           <div className="about-profile-copy reveal">
-            <span className="eyebrow light">B.Sc. in CSE · East West University</span>
+            <span className="eyebrow light">BSc in CSE · East West University · Bangladesh</span>
             <h1>{profile.name}</h1>
+            <p className="identity-aka">{profile.akaText}</p>
             <p className="about-hero-role">{profile.headline}</p>
             <div className="about-hero-bio">
               {profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -347,9 +349,9 @@ export default function AboutPage() {
         <div className="container about-story-grid">
           <div className="about-section-intro"><span className="eyebrow">Who I am</span><h2>Research thinking. Product mindset.</h2></div>
           <div className="about-story-copy">
-            <p className="about-story-lead">I hold a B.Sc. in Computer Science and Engineering from East West University, working across machine learning, artificial intelligence, computer vision, medical AI, and Sustainable and Green Machine Learning.</p>
-            <p>My academic work began with practical research questions: how can intelligent models identify disease earlier, interpret volumetric and agricultural imagery, and train with lower energy overhead? Those questions grew into {publications.length} listed IEEE and Springer publications, including our ICDMIS Best Paper Award-winning 3D-CNN glioblastoma research.</p>
-            <p>Alongside research, I have practical full-stack software engineering experience delivering web platforms and data products. I value careful experimentation, honest evaluation, clean implementation, and accessible user experiences.</p>
+            <p className="about-story-lead">I am Md. Sanwarul Islam (also known professionally as Sanwar Islam and Sanwarul Islam), a Bangladesh-based AI/ML engineer and researcher holding a BSc in Computer Science and Engineering from East West University.</p>
+            <p>My academic work spans artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing. This research led to {publications.length} listed Springer and IEEE publications, highlighted by our <a href={links.award} target="_blank" rel="noreferrer">ICDMIS 2024 Best Paper Award announcement at East West University</a> for our Springer 3D-CNN glioblastoma prediction study.</p>
+            <p>Alongside academic research, I work in software engineering delivering full-stack web platforms and data products, pairing careful experimentation and transparent metrics with dependable production code.</p>
             <div className="about-values">
               <div><strong>01</strong><span><b>Evidence first</b> Decisions grounded in reproducible analysis.</span></div>
               <div><strong>02</strong><span><b>Human impact</b> Technology designed around real needs.</span></div>
@@ -483,8 +485,31 @@ export default function AboutPage() {
 
       <section className="section warm about-highlights-section">
         <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">Achievements</span><h2>Selected highlights</h2></div><Link className="text-link" to="/publications">View publications <ArrowRight /></Link></div>
+          <div className="section-heading"><div><span className="eyebrow">Achievements</span><h2>Selected highlights</h2></div><Link className="text-link" to="/publications">View publications <ArrowRight aria-hidden="true" /></Link></div>
           <div className="about-highlight-grid">{highlights.map((highlight) => <article key={highlight.label}><strong>{highlight.value}</strong><h3>{highlight.label}</h3><p>{highlight.detail}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section className="section cream about-selected-pubs" aria-labelledby="about-selected-pubs-title">
+        <div className="container">
+          <div className="section-heading">
+            <div><span className="eyebrow">Selected publications</span><h2 id="about-selected-pubs-title">Peer-reviewed research</h2></div>
+            <Link className="text-link" to="/publications">All {publications.length} publications <ArrowRight aria-hidden="true" /></Link>
+          </div>
+          <div className="about-selected-grid">
+            {[publications[8], publications[5], publications[6], publications[0]].map((pub) => (
+              <article className="about-selected-card" key={pub.title}>
+                <div className="meta"><span>{pub.area}</span><span>{pub.year}</span><span>{pub.publisher}</span></div>
+                <h3>{pub.title}</h3>
+                <p>{pub.venue}</p>
+                <div className="pub-actions">
+                  <a href={pub.url ?? links.scholar} target="_blank" rel="noreferrer">{pub.url ? "View publication" : "Google Scholar"} <ArrowUpRight aria-hidden="true" /></a>
+                  {pub.doi && <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer">DOI: {pub.doi} <ArrowUpRight aria-hidden="true" /></a>}
+                  {pub.featured && <a href={links.award} target="_blank" rel="noreferrer">EWU award notice <ArrowUpRight aria-hidden="true" /></a>}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -538,11 +563,15 @@ export default function AboutPage() {
       </section>
 
       <section className="section about-connect-section">
-        <div className="container"><div className="section-heading"><div><span className="eyebrow">Professional network</span><h2>Connect & collaborate</h2></div></div><div className="about-connect-grid">
-          <a href={links.scholar} target="_blank" rel="noreferrer"><GraduationCap /><span><strong>Google Scholar</strong><small>Publications and academic profile</small></span><ExternalLink /></a>
-          <a href={links.github} target="_blank" rel="noreferrer"><CodeXml /><span><strong>GitHub</strong><small>Code, experiments, and projects</small></span><ExternalLink /></a>
-          <a href={links.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness /><span><strong>LinkedIn</strong><small>Professional experience and network</small></span><ExternalLink /></a>
-          <a href={`mailto:${email}`}><Mail /><span><strong>Email</strong><small>{email}</small></span><ArrowRight /></a>
+        <div className="container"><div className="section-heading"><div><span className="eyebrow">Official verified profiles</span><h2>Connect &amp; verify identity</h2></div></div><div className="about-connect-grid">
+          <a href={links.scholar} target="_blank" rel="noreferrer"><GraduationCap aria-hidden="true" /><span><strong>Google Scholar</strong><small>Md. Sanwarul Islam · citations &amp; publications</small></span><ExternalLink aria-hidden="true" /></a>
+          <a href={links.github} target="_blank" rel="noreferrer"><CodeXml aria-hidden="true" /><span><strong>GitHub (@Sanwar021)</strong><small>Source code, ML models, and web projects</small></span><ExternalLink aria-hidden="true" /></a>
+          <a href={links.researchgate} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" /><span><strong>ResearchGate</strong><small>Md-Islam-2707 · academic research profile</small></span><ExternalLink aria-hidden="true" /></a>
+          <a href={links.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness aria-hidden="true" /><span><strong>LinkedIn</strong><small>sanwarislam17 · engineering &amp; experience</small></span><ExternalLink aria-hidden="true" /></a>
+          <a href={links.award} target="_blank" rel="noreferrer"><Award aria-hidden="true" /><span><strong>East West University</strong><small>Official ICDMIS 2024 Best Paper Award notice</small></span><ExternalLink aria-hidden="true" /></a>
+          <a href={links.instagram} target="_blank" rel="noreferrer"><Globe aria-hidden="true" /><span><strong>Instagram</strong><small>@mr.raw420_ · official verified profile</small></span><ExternalLink aria-hidden="true" /></a>
+          <a href={links.facebook} target="_blank" rel="noreferrer"><Users aria-hidden="true" /><span><strong>Facebook</strong><small>sanwar.islam.2024 · official verified profile</small></span><ExternalLink aria-hidden="true" /></a>
+          <a href={`mailto:${email}`}><Mail aria-hidden="true" /><span><strong>Email</strong><small>{email}</small></span><ArrowRight aria-hidden="true" /></a>
         </div></div>
       </section>
       <Chatbot />

@@ -16,9 +16,9 @@ export const links = {
 export const verifiedProfiles = [
   links.scholar,
   links.portfolio,
-  links.linkedin,
   links.github,
   links.researchgate,
+  links.linkedin,
   links.instagram,
   links.facebook,
 ];
@@ -42,7 +42,7 @@ export const publications: Publication[] = [
     url: "https://ieeexplore.ieee.org/abstract/document/11171720",
     doi: "10.1109/qpain66474.2025.11171720",
     authors:
-      "Sarah Samiha Zaman, Md Jakir Hossain, Md Sanwarul Islam, Rafi Islam Chowdhury, Mezbahun Nabi Tasdid, Risul Islam Refat, Reasad Mahmood, Mahedi Masnad Ether, Turjahan Islam, Mohammad Rifat Sarker",
+      "Sarah Samiha Zaman, Md Jakir Hossain, Md. Sanwarul Islam, Rafi Islam Chowdhury, Mezbahun Nabi Tasdid, Risul Islam Refat, Reasad Mahmood, Mahedi Masnad Ether, Turjahan Islam, Mohammad Rifat Sarker",
     venue: "2025 International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN)",
     publisher: "IEEE",
     year: "2025",
@@ -55,7 +55,7 @@ export const publications: Publication[] = [
     url: "https://link.springer.com/chapter/10.1007/978-981-96-6303-3_42",
     doi: "10.1007/978-981-96-6303-3_42",
     authors:
-      "Md Sanwarul Islam, Shamil Bin Hossain Noor, Tansiv Jubayer, Ismail Mahmud Nur, Mahedi Masnad Ether, Nayma Amin Nishy, Shadman Akhter Khan, Rawnak Jahan Taifa, Md Jakir Hossain",
+      "Md. Sanwarul Islam, Shamil Bin Hossain Noor, Tansiv Jubayer, Ismail Mahmud Nur, Mahedi Masnad Ether, Nayma Amin Nishy, Shadman Akhter Khan, Rawnak Jahan Taifa, Md Jakir Hossain",
     venue: "Innovations in Data Analytics · Lecture Notes in Networks and Systems",
     publisher: "Springer Nature Singapore",
     year: "2025",
@@ -91,7 +91,7 @@ export const publications: Publication[] = [
     url: "https://ieeexplore.ieee.org/abstract/document/11172002",
     doi: "10.1109/qpain66474.2025.11172002",
     authors:
-      "Md Sanwarul Islam, Ramisa Hossain Arna, Nafisa Hossain Arpa, Md. Mehedi Hasan Tazim, Risul Islam Refat, Mahedi Masnad Ether, Turjahan Islam, Shadman Akhter Khan, Md Jakir Hossain",
+      "Md. Sanwarul Islam, Ramisa Hossain Arna, Nafisa Hossain Arpa, Md. Mehedi Hasan Tazim, Risul Islam Refat, Mahedi Masnad Ether, Turjahan Islam, Shadman Akhter Khan, Md Jakir Hossain",
     venue: "2025 International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN)",
     publisher: "IEEE",
     year: "2025",
@@ -108,9 +108,9 @@ export const publications: Publication[] = [
     venue: "Proceedings of International Conference on Computational Intelligence and Information Retrieval · Lecture Notes in Networks and Systems",
     publisher: "Springer Nature Switzerland",
     year: "2026",
-    area: "Sustainable AI",
+    area: "Sustainable Computing",
     abstract:
-      "An exploration of energy-aware training, efficient inference, and responsible model design for more sustainable computing.",
+      "An exploration of energy-aware training, efficient inference, and responsible model design for green machine learning and sustainable computing.",
   },
   {
     title: "Detection of Lemon Leaf Diseases Using Inception V3-Based Machine Learning Model",
@@ -156,36 +156,69 @@ export const publications: Publication[] = [
 
 export const profile = {
   name: "Md. Sanwarul Islam",
-  alternateName: ["Md Sanwarul Islam", "Sanwar Islam"],
-  headline: "AI/ML Engineer | Researcher | Computer Vision & Sustainable AI",
+  akaText: "Also known professionally as Sanwar Islam.",
+  alternateName: ["Sanwar Islam", "Sanwarul Islam", "Md Sanwarul Islam"],
+  headline: "AI/ML Engineer | Researcher | Computer Vision",
   siteUrl,
   portfolioUrl: links.portfolio,
   repoUrl: "https://github.com/Sanwar021/Md-Sanwarul-Islam",
   email: "sanwarislam84193@gmail.com",
   location: "Dhaka, Bangladesh",
-  education: "B.Sc. in Computer Science and Engineering, East West University",
+  country: "Bangladesh",
+  education: "BSc in Computer Science and Engineering, East West University",
   employer: {
     name: "Fame IT Networks LTD",
     url: "https://famenetworks.net/",
   },
   shortBio:
-    "Md. Sanwarul Islam is an AI/ML Engineer and Computer Science and Engineering graduate (B.Sc.) from East West University specializing in machine learning, computer vision, medical AI, Sustainable and Green Machine Learning, academic research, and full-stack software engineering.",
+    "Md. Sanwarul Islam, also known professionally as Sanwar Islam, is a Bangladesh-based AI/ML engineer and researcher with a BSc in Computer Science and Engineering from East West University specializing in artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing.",
   bioParagraphs: [
-    "I am an AI/ML Engineer and Computer Science and Engineering graduate (B.Sc.) from East West University, specializing in machine learning, artificial intelligence, computer vision, and medical AI.",
-    "My academic research includes volumetric medical imaging—featured in our Springer ICDMIS Best Paper Award-winning 3D-CNN study on glioblastoma prediction—alongside computer vision for crop disease classification and Sustainable and Green Machine Learning.",
-    `With ${publications.length} listed research publications across IEEE and Springer venues and hands-on software engineering experience building full-stack web systems, I focus on translating rigorous AI research into reliable, real-world software.`,
+    "I am an AI/ML engineer and researcher based in Bangladesh with a BSc in Computer Science and Engineering from East West University, specializing in artificial intelligence, machine learning, and computer vision.",
+    "My academic research focuses on volumetric medical AI—featured in our ICDMIS 2024 Best Paper Award-winning Springer 3D-CNN study on glioblastoma prediction—alongside computer vision for crop disease detection, green machine learning, and sustainable computing.",
+    `With ${publications.length} listed peer-reviewed publications across Springer and IEEE venues alongside full-stack software engineering experience, I build measurable, reliable AI systems.`,
   ],
   knowsAbout: [
     "Artificial Intelligence",
     "Machine Learning",
-    "Deep Learning",
     "Computer Vision",
     "Medical AI",
-    "Sustainable AI",
     "Green Machine Learning",
+    "Sustainable Computing",
+    "Deep Learning",
     "Data Science",
     "Full-Stack Software Engineering",
   ],
+};
+
+export const personId = `${siteUrl}/#person`;
+
+export const personJsonLd = {
+  "@type": "Person",
+  "@id": personId,
+  name: profile.name,
+  alternateName: profile.alternateName,
+  url: `${siteUrl}/`,
+  mainEntityOfPage: `${siteUrl}/about`,
+  image: `${siteUrl}/graduation-gallery-img_9464.jpg`,
+  description: profile.shortBio,
+  jobTitle: profile.headline,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "East West University",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: profile.employer.name,
+    url: profile.employer.url,
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dhaka",
+    addressCountry: "Bangladesh",
+  },
+  award: "ICDMIS 2024 Best Paper Award",
+  knowsAbout: profile.knowsAbout,
+  sameAs: verifiedProfiles,
 };
 
 export type Project = {

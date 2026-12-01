@@ -1,47 +1,70 @@
 ---
 import Layout from "../Layout.astro";
 import PublicationsPage from "../../src/pages/PublicationsPage";
-import { profile, publications, siteUrl } from "../../src/data/portfolio";
+import { links, personId, personJsonLd, profile, publications, siteUrl } from "../../src/data/portfolio";
 
-const description = `All ${publications.length} listed IEEE & Springer research publications by ${profile.name}, including DOIs, co-authors, and the ICDMIS Best Paper Award.`;
+const description = `All ${publications.length} listed Springer & IEEE publications by Md. Sanwarul Islam (Sanwar Islam), including DOIs, co-authors, and the ICDMIS 2024 Best Paper Award.`;
+
+const mapAuthor = (rawName: string) => {
+  const name = rawName.trim();
+  if (name.toLowerCase().replace(/\./g, "") === "md sanwarul islam") {
+    return { "@id": personId };
+  }
+  return { "@type": "Person", name };
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${siteUrl}/publications#collection`,
-  url: `${siteUrl}/publications`,
-  name: `Publications | ${profile.name}`,
-  description,
-  about: { "@id": `${siteUrl}/#person` },
-  mainEntity: {
-    "@type": "ItemList",
-    numberOfItems: publications.length,
-    itemListElement: publications.map((pub, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "ScholarlyArticle",
-        headline: pub.title,
-        name: pub.title,
-        datePublished: pub.year,
-        about: pub.area,
-        author: pub.authors
-          .split(/,\s*/)
-          .filter((name) => name && name.toLowerCase() !== "et al.")
-          .map((name) => ({ "@type": "Person", name })),
-        publisher: {
-          "@type": "Organization",
-          name: pub.publisher,
-        },
-        ...(pub.url ? { url: pub.url } : {}),
-        ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}`, identifier: pub.doi } : {}),
+  "@graph": [
+    personJsonLd,
+    {
+      "@type": "CollectionPage",
+      "@id": `${siteUrl}/publications#collection`,
+      url: `${siteUrl}/publications`,
+      name: `Publications | ${profile.name} (Sanwar Islam)`,
+      description,
+      about: { "@id": personId },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: publications.length,
+        itemListElement: publications.map((pub, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "ScholarlyArticle",
+            headline: pub.title,
+            name: pub.title,
+            datePublished: pub.year,
+            about: pub.area,
+            author: pub.authors
+              .split(/,\s*/)
+              .filter((name) => name && name.toLowerCase() !== "et al.")
+              .map(mapAuthor),
+            publisher: {
+              "@type": "Organization",
+              name: pub.publisher,
+            },
+            ...(pub.url ? { url: pub.url } : {}),
+            ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}`, identifier: pub.doi } : {}),
+            ...(pub.featured
+              ? {
+                  award: "ICDMIS 2024 Best Paper Award",
+                  subjectOf: {
+                    "@type": "WebPage",
+                    url: links.award,
+                    name: "East West University ICDMIS 2024 Best Paper Award announcement",
+                  },
+                }
+              : {}),
+          },
+        })),
       },
-    })),
-  },
+    },
+  ],
 };
 ---
 <Layout
-  title={`Publications (${publications.length}) — IEEE & Springer Research | ${profile.name}`}
+  title={`Publications (${publications.length}) — ${profile.name} (Sanwar Islam)`}
   description={description}
   jsonLd={jsonLd}
 >

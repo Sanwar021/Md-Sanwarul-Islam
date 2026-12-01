@@ -1,20 +1,26 @@
-# Md. Sanwarul Islam — Portfolio
+# Md. Sanwarul Islam
 
-**AI/ML Engineer | Researcher | Computer Vision & Sustainable AI**
+Also known as **Sanwar Islam** · **Sanwarul Islam**  
+**AI/ML Engineer | Researcher | Computer Vision** · Bangladesh
 
-Official academic and engineering portfolio of **Md. Sanwarul Islam**, a B.Sc. in Computer Science and Engineering graduate from East West University working in machine learning, computer vision, medical AI, Sustainable and Green Machine Learning, and full-stack software engineering.
+Official academic and engineering portfolio of **Md. Sanwarul Islam** (also known professionally as **Sanwar Islam**), a Bangladesh-based AI/ML engineer and BSc in Computer Science and Engineering graduate from **East West University** specializing in artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing.
 
-- **Live Website:** [https://md-sanwarul-islam.vercel.app/](https://md-sanwarul-islam.vercel.app/)
+- **Portfolio:** [https://md-sanwarul-islam.vercel.app/](https://md-sanwarul-islam.vercel.app/)
+- **About & Verified Identity Page:** [https://md-sanwarul-islam.vercel.app/about](https://md-sanwarul-islam.vercel.app/about)
+- **GitHub:** [https://github.com/Sanwar021](https://github.com/Sanwar021)
 - **Repository:** [https://github.com/Sanwar021/Md-Sanwarul-Islam](https://github.com/Sanwar021/Md-Sanwarul-Islam)
-- **Google Scholar:** [Md. Sanwarul Islam](https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en)
-- **LinkedIn:** [sanwarislam17](https://www.linkedin.com/in/sanwarislam17/)
-- **ResearchGate:** [Md-Islam-2707](https://www.researchgate.net/profile/Md-Islam-2707)
+- **Google Scholar:** [https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en](https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en)
+- **ResearchGate:** [https://www.researchgate.net/profile/Md-Islam-2707](https://www.researchgate.net/profile/Md-Islam-2707)
+- **LinkedIn:** [https://www.linkedin.com/in/sanwarislam17/](https://www.linkedin.com/in/sanwarislam17/)
+- **Instagram:** [https://www.instagram.com/mr.raw420_/](https://www.instagram.com/mr.raw420_/)
+- **Facebook:** [https://www.facebook.com/sanwar.islam.2024/](https://www.facebook.com/sanwar.islam.2024/)
+- **Recognition:** [East West University — Springer ICDMIS 2024 Best Paper Award](https://fse.ewubd.edu/achievement-details/cse-students-won-two-springer-icdmis-2024-best-paper-awards)
 
 ---
 
 ## Project Overview
 
-This portfolio presents Md. Sanwarul Islam’s academic profile, research areas, IEEE and Springer publications, software engineering projects, and community leadership. Each core route (`/`, `/about`, `/research`, `/publications`, `/projects`) is statically prerendered to semantic HTML via Astro with interactive React islands, per-route canonical and social metadata, Schema.org JSON-LD structured data (`ProfilePage` / `Person`, `WebSite`, `CollectionPage` / `ScholarlyArticle`), `robots.txt`, and `sitemap.xml`.
+This portfolio documents Md. Sanwarul Islam’s (`Sanwar Islam`) academic research, Springer and IEEE publications, AI/ML engineering systems, software projects, and leadership experience at East West University. Every core route (`/`, `/about`, `/research`, `/publications`, `/projects`) is statically prerendered to semantic HTML via Astro with interactive React islands, per-route canonical and social metadata, canonical Schema.org JSON-LD (`https://md-sanwarul-islam.vercel.app/#person`, `WebSite`, `ProfilePage`, `CollectionPage` / `ScholarlyArticle`), `robots.txt`, and `sitemap.xml`.
 
 ## Technology Stack
 
@@ -27,14 +33,15 @@ This portfolio presents Md. Sanwarul Islam’s academic profile, research areas,
 
 ```text
 Main Portfolio/
-├── astro.config.mjs           # Astro site config (site URL, srcDir, React integration)
+├── astro.config.mjs           # Astro site config (site URL, clean HTML format, React integration)
+├── vercel.json                # Non-redirecting clean-URL rewrites for Vercel static hosting
 ├── astro/
 │   ├── Layout.astro           # Shared HTML shell, SEO tags, View Transitions, JSON-LD slot
 │   └── pages/                 # Static prerendered routes
 │       ├── index.astro        # /
-│       ├── about.astro        # /about (with ProfilePage & Person JSON-LD)
+│       ├── about.astro        # /about (with ProfilePage & canonical Person JSON-LD)
 │       ├── research.astro     # /research
-│       ├── publications.astro # /publications (with CollectionPage & ScholarlyArticle JSON-LD)
+│       ├── publications.astro # /publications (linked to canonical Person @id)
 │       ├── projects.astro     # /projects
 │       └── games.astro        # /games
 ├── public/
@@ -42,9 +49,9 @@ Main Portfolio/
 │   ├── sitemap.xml            # Canonical URL sitemap
 │   └── ...                    # Brand marks, portraits, research visuals, project previews
 ├── src/
-│   ├── components/            # Navbar, Footer, Chatbot, PageHero, PortfolioLink
+│   ├── components/            # Navbar, Footer, Chatbot, PageHero, PortfolioLink, LoadingSignature
 │   ├── data/
-│   │   ├── portfolio.ts       # Single source of truth for profile, links & publications
+│   │   ├── portfolio.ts       # Single source of truth for identity, Person JSON-LD, links & publications
 │   │   └── github-projects.json
 │   ├── pages/                 # React page views hydrated via Astro
 │   └── index.css              # Design tokens, layout styles, responsive rules
