@@ -13,15 +13,83 @@ export const links = {
   award: "https://fse.ewubd.edu/achievement-details/cse-students-won-two-springer-icdmis-2024-best-paper-awards",
 };
 
-export const verifiedProfiles = [
-  links.scholar,
-  links.portfolio,
-  links.github,
-  links.researchgate,
-  links.linkedin,
-  links.instagram,
-  links.facebook,
+export type OfficialProfile = {
+  id: "website" | "scholar" | "github" | "researchgate" | "linkedin" | "instagram" | "facebook";
+  platform: string;
+  url: string;
+  handle: string;
+  description: string;
+  ariaLabel: string;
+  isExternal: boolean;
+};
+
+export const officialProfiles: OfficialProfile[] = [
+  {
+    id: "website",
+    platform: "Personal Website",
+    url: links.portfolio,
+    handle: "md-sanwarul-islam.vercel.app",
+    description: "Official portfolio, biography, research areas, publications, and engineering work of Md. Sanwarul Islam (Sanwar Islam).",
+    ariaLabel: "Personal Website — Official portfolio of Md. Sanwarul Islam (Sanwar Islam)",
+    isExternal: false,
+  },
+  {
+    id: "scholar",
+    platform: "Google Scholar",
+    url: links.scholar,
+    handle: "user=eqFfAEMAAAAJ",
+    description: "Indexed academic publications, co-authors, conference citations, and bibliometrics.",
+    ariaLabel: "Google Scholar — Official academic profile of Md. Sanwarul Islam (opens in a new tab)",
+    isExternal: true,
+  },
+  {
+    id: "github",
+    platform: "GitHub",
+    url: links.github,
+    handle: "github.com/Sanwar021",
+    description: "Open-source machine learning experiments, Python models, and full-stack software repositories.",
+    ariaLabel: "GitHub — Official @Sanwar021 repositories of Md. Sanwarul Islam (opens in a new tab)",
+    isExternal: true,
+  },
+  {
+    id: "researchgate",
+    platform: "ResearchGate",
+    url: links.researchgate,
+    handle: "profile/Md-Islam-2707",
+    description: "Research network presence, pre-prints, and academic publication records.",
+    ariaLabel: "ResearchGate — Official research profile of Md. Sanwarul Islam (opens in a new tab)",
+    isExternal: true,
+  },
+  {
+    id: "linkedin",
+    platform: "LinkedIn",
+    url: links.linkedin,
+    handle: "in/sanwarislam17",
+    description: "Engineering experience, East West University CSE credentials, and professional network.",
+    ariaLabel: "LinkedIn — Official professional profile of Md. Sanwarul Islam (opens in a new tab)",
+    isExternal: true,
+  },
+  {
+    id: "instagram",
+    platform: "Instagram",
+    url: links.instagram,
+    handle: "@mr.raw420_",
+    description: "Official verified personal updates and campus milestones.",
+    ariaLabel: "Instagram — Official @mr.raw420_ profile of Md. Sanwarul Islam (opens in a new tab)",
+    isExternal: true,
+  },
+  {
+    id: "facebook",
+    platform: "Facebook",
+    url: links.facebook,
+    handle: "sanwar.islam.2024",
+    description: "Official personal Facebook profile for Md. Sanwarul Islam.",
+    ariaLabel: "Facebook — Official profile of Md. Sanwarul Islam (opens in a new tab)",
+    isExternal: true,
+  },
 ];
+
+export const verifiedProfiles = officialProfiles.map((item) => item.url);
 
 export type Publication = {
   title: string;
@@ -171,22 +239,21 @@ export const profile = {
     url: "https://famenetworks.net/",
   },
   shortBio:
-    "Md. Sanwarul Islam, also known professionally as Sanwar Islam, is a Bangladesh-based AI/ML engineer and researcher with a BSc in Computer Science and Engineering from East West University specializing in artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing.",
+    "Md. Sanwarul Islam, professionally known as Sanwar Islam, is a Bangladesh-based AI/ML Engineer and researcher from East West University, specializing in machine learning, computer vision, medical AI and sustainable computing.",
   bioParagraphs: [
-    "I am an AI/ML engineer and researcher based in Bangladesh with a BSc in Computer Science and Engineering from East West University, specializing in artificial intelligence, machine learning, and computer vision.",
-    "My academic research focuses on volumetric medical AI—featured in our ICDMIS 2024 Best Paper Award-winning Springer 3D-CNN study on glioblastoma prediction—alongside computer vision for crop disease detection, green machine learning, and sustainable computing.",
-    `With ${publications.length} listed peer-reviewed publications across Springer and IEEE venues alongside full-stack software engineering experience, I build measurable, reliable AI systems.`,
+    "Md. Sanwarul Islam, also known professionally as Sanwar Islam, is an AI/ML engineer and researcher from Bangladesh with an academic background in Computer Science and Engineering from East West University.",
+    "Specializing in artificial intelligence, machine learning, deep learning, computer vision, and medical AI, he co-authored the ICDMIS 2024 Best Paper Award-winning Springer 3D-CNN study on glioblastoma prediction alongside work in green machine learning and sustainable computing.",
+    `With ${publications.length} listed publications across Springer and IEEE venues and practical software engineering experience, he builds measurable, reliable AI systems and full-stack software.`,
   ],
   knowsAbout: [
     "Artificial Intelligence",
     "Machine Learning",
     "Computer Vision",
     "Medical AI",
+    "Deep Learning",
     "Green Machine Learning",
     "Sustainable Computing",
-    "Deep Learning",
-    "Data Science",
-    "Full-Stack Software Engineering",
+    "Software Engineering",
   ],
 };
 
@@ -216,7 +283,7 @@ export const personJsonLd = {
     addressLocality: "Dhaka",
     addressCountry: "Bangladesh",
   },
-  award: "ICDMIS 2024 Best Paper Award",
+  award: "Best Paper Award at ICDMIS 2024",
   knowsAbout: profile.knowsAbout,
   sameAs: verifiedProfiles,
 };

@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Award, BrainCircuit, Database, Microscope } from "lucide-react";
+import FindMeOnline from "../components/FindMeOnline";
 import { Link } from "../components/PortfolioLink";
 import { links, profile, projects, publications } from "../data/portfolio";
 
@@ -25,10 +26,9 @@ export default function HomePage() {
           <img className="reference-portrait" src="/Rectangle3.png" alt={profile.name} sizes="(max-width: 820px) 88vw, (max-width: 1180px) 410px, 440px" loading="eager" decoding="async" />
           <div className="reference-hero-copy">
             <h1>{profile.name}</h1>
-            <p className="identity-aka">{profile.akaText}</p>
             <p className="reference-role">{profile.headline}</p>
             <div className="reference-bio">{profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            <div className="reference-socials"><a href={links.scholar} target="_blank" rel="noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a><a href={links.github} target="_blank" rel="noreferrer"><img src="/Rectangle10.png" alt="" /><span>GitHub</span></a><a href={links.linkedin} target="_blank" rel="noreferrer"><img src="/Rectangle9.png" alt="" /><span>LinkedIn</span></a></div>
+            <div className="reference-socials"><a href={links.scholar} target="_blank" rel="noopener noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a><a href={links.github} target="_blank" rel="noopener noreferrer"><img src="/Rectangle10.png" alt="" /><span>GitHub</span></a><a href={links.linkedin} target="_blank" rel="noopener noreferrer"><img src="/Rectangle9.png" alt="" /><span>LinkedIn</span></a></div>
           </div>
         </div>
       </section>
@@ -44,6 +44,8 @@ export default function HomePage() {
       <section className="section warm"><div className="container"><div className="section-heading"><div><span className="eyebrow">Engineering</span><h2>Projects beyond the paper</h2></div><Link className="text-link" to="/projects">Explore projects <ArrowRight /></Link></div><div className="project-preview-grid">{projects.slice(0, 3).map((project, i) => <article className={`project-preview${project.featured ? " is-live" : ""}`} key={project.title}><div className="project-preview-image"><img src={project.image} alt={`${project.title} project preview`} sizes="(max-width: 720px) 100vw, (max-width: 980px) 50vw, 33vw" loading="lazy" decoding="async" /><span>0{i + 1}</span>{project.featured && <b className="preview-live-badge"><i aria-hidden="true" /> Live</b>}</div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.stack.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div>{project.liveUrl && <a className="preview-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">View live project <ArrowUpRight /></a>}</article>)}</div></div></section>
 
       <section className="section capability-section"><div className="container capability-grid"><div><span className="eyebrow">Core capabilities</span><h2>From research question to working system.</h2><p>I combine academic methodology with practical engineering to produce work that is measurable, reproducible, and useful.</p></div><div className="capability-list"><div><Microscope /><span><strong>Research design</strong>Literature review, experimentation, and rigorous evaluation</span></div><div><BrainCircuit /><span><strong>AI development</strong>Deep learning, computer vision, and explainable models</span></div><div><Database /><span><strong>Data products</strong>Analytics workflows, APIs, dashboards, and deployment</span></div></div></div></section>
+
+      <FindMeOnline tone="cream" />
     </div>
   );
 }

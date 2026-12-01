@@ -11,9 +11,7 @@ import {
   CodeXml,
   Database,
   ExternalLink,
-  Globe,
   GraduationCap,
-  Mail,
   Microscope,
   Pause,
   Play,
@@ -22,11 +20,14 @@ import {
   Users,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import FindMeOnline from "../components/FindMeOnline";
 import { Link } from "../components/PortfolioLink";
 import Chatbot from "../components/Chatbot";
 import { links, profile, projects, publications } from "../data/portfolio";
 
 const email = profile.email;
+const featuredRepoNames = new Set(["LitchiHybridNet", "MindMate · Research Edition", "AI Office", "Academic Portfolio"]);
+const selectedAboutProjects = projects.filter((project) => Boolean(project.github) && featuredRepoNames.has(project.title));
 
 const milestones = [
   {
@@ -503,9 +504,31 @@ export default function AboutPage() {
                 <h3>{pub.title}</h3>
                 <p>{pub.venue}</p>
                 <div className="pub-actions">
-                  <a href={pub.url ?? links.scholar} target="_blank" rel="noreferrer">{pub.url ? "View publication" : "Google Scholar"} <ArrowUpRight aria-hidden="true" /></a>
-                  {pub.doi && <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer">DOI: {pub.doi} <ArrowUpRight aria-hidden="true" /></a>}
-                  {pub.featured && <a href={links.award} target="_blank" rel="noreferrer">EWU award notice <ArrowUpRight aria-hidden="true" /></a>}
+                  <a href={pub.url ?? links.scholar} target="_blank" rel="noopener noreferrer">{pub.url ? "View publication" : "Google Scholar"} <ArrowUpRight aria-hidden="true" /></a>
+                  {pub.doi && <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">DOI: {pub.doi} <ArrowUpRight aria-hidden="true" /></a>}
+                  {pub.featured && <a href={links.award} target="_blank" rel="noopener noreferrer">EWU award notice <ArrowUpRight aria-hidden="true" /></a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section about-selected-projects" aria-labelledby="about-selected-projects-title">
+        <div className="container">
+          <div className="section-heading">
+            <div><span className="eyebrow">Open-source repositories</span><h2 id="about-selected-projects-title">Selected engineering projects</h2></div>
+            <Link className="text-link" to="/projects">All {projects.length} projects <ArrowRight aria-hidden="true" /></Link>
+          </div>
+          <div className="about-selected-grid">
+            {selectedAboutProjects.map((project) => (
+              <article className="about-selected-card about-project-card" key={project.title}>
+                <div className="meta">{project.categories.map((cat) => <span key={cat}>{cat}</span>)}<span>{project.stack[0]}</span></div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="pub-actions">
+                  {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub repository <CodeXml aria-hidden="true" /></a>}
+                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live website <ArrowUpRight aria-hidden="true" /></a>}
                 </div>
               </article>
             ))}
@@ -562,18 +585,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section about-connect-section">
-        <div className="container"><div className="section-heading"><div><span className="eyebrow">Official verified profiles</span><h2>Connect &amp; verify identity</h2></div></div><div className="about-connect-grid">
-          <a href={links.scholar} target="_blank" rel="noreferrer"><GraduationCap aria-hidden="true" /><span><strong>Google Scholar</strong><small>Md. Sanwarul Islam · citations &amp; publications</small></span><ExternalLink aria-hidden="true" /></a>
-          <a href={links.github} target="_blank" rel="noreferrer"><CodeXml aria-hidden="true" /><span><strong>GitHub (@Sanwar021)</strong><small>Source code, ML models, and web projects</small></span><ExternalLink aria-hidden="true" /></a>
-          <a href={links.researchgate} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" /><span><strong>ResearchGate</strong><small>Md-Islam-2707 · academic research profile</small></span><ExternalLink aria-hidden="true" /></a>
-          <a href={links.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness aria-hidden="true" /><span><strong>LinkedIn</strong><small>sanwarislam17 · engineering &amp; experience</small></span><ExternalLink aria-hidden="true" /></a>
-          <a href={links.award} target="_blank" rel="noreferrer"><Award aria-hidden="true" /><span><strong>East West University</strong><small>Official ICDMIS 2024 Best Paper Award notice</small></span><ExternalLink aria-hidden="true" /></a>
-          <a href={links.instagram} target="_blank" rel="noreferrer"><Globe aria-hidden="true" /><span><strong>Instagram</strong><small>@mr.raw420_ · official verified profile</small></span><ExternalLink aria-hidden="true" /></a>
-          <a href={links.facebook} target="_blank" rel="noreferrer"><Users aria-hidden="true" /><span><strong>Facebook</strong><small>sanwar.islam.2024 · official verified profile</small></span><ExternalLink aria-hidden="true" /></a>
-          <a href={`mailto:${email}`}><Mail aria-hidden="true" /><span><strong>Email</strong><small>{email}</small></span><ArrowRight aria-hidden="true" /></a>
-        </div></div>
-      </section>
+      <FindMeOnline tone="cream" showDirectEmail />
       <Chatbot />
     </div>
   );

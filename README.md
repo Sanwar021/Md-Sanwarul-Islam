@@ -1,20 +1,27 @@
 # Md. Sanwarul Islam
 
-Also known as **Sanwar Islam** · **Sanwarul Islam**  
-**AI/ML Engineer | Researcher | Computer Vision** · Bangladesh
+**AI/ML Engineer | Researcher | Computer Vision**  
+Also known as **Sanwar Islam** · **Sanwarul Islam** · Bangladesh
 
-Official academic and engineering portfolio of **Md. Sanwarul Islam** (also known professionally as **Sanwar Islam**), a Bangladesh-based AI/ML engineer and BSc in Computer Science and Engineering graduate from **East West University** specializing in artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing.
+Official academic and engineering portfolio of **Md. Sanwarul Islam** (also known professionally as **Sanwar Islam**), a Bangladesh-based AI/ML Engineer and BSc in Computer Science and Engineering graduate from **East West University** specializing in artificial intelligence, machine learning, computer vision, medical AI, deep learning, green machine learning, sustainable computing, and software engineering.
 
-- **Portfolio:** [https://md-sanwarul-islam.vercel.app/](https://md-sanwarul-islam.vercel.app/)
-- **About & Verified Identity Page:** [https://md-sanwarul-islam.vercel.app/about](https://md-sanwarul-islam.vercel.app/about)
-- **GitHub:** [https://github.com/Sanwar021](https://github.com/Sanwar021)
-- **Repository:** [https://github.com/Sanwar021/Md-Sanwarul-Islam](https://github.com/Sanwar021/Md-Sanwarul-Islam)
+## Recommended GitHub Profile Settings (`@Sanwar021`)
+
+- **Display Name:** `Md. Sanwarul Islam`
+- **Bio:** `AI/ML Engineer | Researcher | Computer Vision | Green AI | East West University`
+- **Website:** `https://md-sanwarul-islam.vercel.app/`
+
+## Verified Online Profiles
+
+- **Personal Website:** [https://md-sanwarul-islam.vercel.app/](https://md-sanwarul-islam.vercel.app/)
+- **About & Full Identity Page:** [https://md-sanwarul-islam.vercel.app/about](https://md-sanwarul-islam.vercel.app/about)
 - **Google Scholar:** [https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en](https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en)
+- **GitHub:** [https://github.com/Sanwar021](https://github.com/Sanwar021)
 - **ResearchGate:** [https://www.researchgate.net/profile/Md-Islam-2707](https://www.researchgate.net/profile/Md-Islam-2707)
 - **LinkedIn:** [https://www.linkedin.com/in/sanwarislam17/](https://www.linkedin.com/in/sanwarislam17/)
 - **Instagram:** [https://www.instagram.com/mr.raw420_/](https://www.instagram.com/mr.raw420_/)
 - **Facebook:** [https://www.facebook.com/sanwar.islam.2024/](https://www.facebook.com/sanwar.islam.2024/)
-- **Recognition:** [East West University — Springer ICDMIS 2024 Best Paper Award](https://fse.ewubd.edu/achievement-details/cse-students-won-two-springer-icdmis-2024-best-paper-awards)
+- **Recognition:** [East West University — Best Paper Award at ICDMIS 2024](https://fse.ewubd.edu/achievement-details/cse-students-won-two-springer-icdmis-2024-best-paper-awards)
 
 ---
 
