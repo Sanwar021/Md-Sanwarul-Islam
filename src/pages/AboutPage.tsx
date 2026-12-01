@@ -23,6 +23,7 @@ import { useEffect, useState } from "react";
 import FindMeOnline from "../components/FindMeOnline";
 import { Link } from "../components/PortfolioLink";
 import Chatbot from "../components/Chatbot";
+import SoftwareEngineeringSection from "../components/SoftwareEngineeringSection";
 import { links, profile, projects, publications } from "../data/portfolio";
 
 const email = profile.email;
@@ -87,18 +88,18 @@ const researchInterests = [
 ];
 
 const strengths = [
+  ["Software & Frontend Engineering", 90],
   ["Machine Learning & AI", 90],
-  ["Python & Data Science", 88],
-  ["Deep Learning · CNN", 85],
-  ["Research & Analysis", 82],
+  ["Deep Learning · Computer Vision", 86],
+  ["Python, Go & Full-Stack Data", 88],
 ] as const;
 
 const skillGroups = [
-  { title: "Programming languages", icon: Code2, skills: ["Python", "JavaScript", "TypeScript", "Go", "C", "Java"] },
-  { title: "Machine learning", icon: BrainCircuit, skills: ["TensorFlow", "Scikit-learn", "CNN", "3D CNN", "OpenCV", "Model evaluation"] },
-  { title: "Data science", icon: Database, skills: ["Pandas", "NumPy", "Matplotlib", "Data preprocessing", "Statistical analysis", "PostgreSQL"] },
-  { title: "Web technologies", icon: CodeXml, skills: ["React", "Node.js", "Vite", "REST APIs", "Full-stack development", "Responsive UI"] },
-  { title: "Research practice", icon: BookOpen, skills: ["Literature review", "Experimental design", "Comparative analysis", "Research writing", "Academic publishing"] },
+  { title: "Frontend & Web Development", icon: CodeXml, skills: ["JavaScript", "TypeScript", "React", "Next.js", "Vite", "Astro", "Responsive UI"] },
+  { title: "Backend & Systems Engineering", icon: Database, skills: ["Go (Chi)", "Node.js", "PostgreSQL", "Firebase", "REST APIs", "Git / GitHub"] },
+  { title: "Machine Learning & AI", icon: BrainCircuit, skills: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "CNN", "3D CNN", "OpenCV"] },
+  { title: "Data Science & Analytics", icon: Code2, skills: ["Pandas", "NumPy", "Matplotlib", "Data preprocessing", "Model evaluation"] },
+  { title: "Research Practice", icon: BookOpen, skills: ["Experimental design", "Comparative analysis", "IEEE LaTeX", "Academic publishing"] },
 ];
 
 const highlights = [
@@ -307,7 +308,7 @@ export default function AboutPage() {
             <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt={profile.name} sizes="(max-width: 820px) 88vw, (max-width: 1120px) 360px, 440px" loading="eager" decoding="async" /></div>
           </div>
           <div className="about-profile-copy reveal">
-            <span className="eyebrow light">BSc in CSE · East West University · Bangladesh</span>
+            <span className="eyebrow light">Software Engineer · AI/ML Engineer · Researcher · East West University</span>
             <h1>{profile.name}</h1>
             <p className="identity-aka">{profile.akaText}</p>
             <p className="about-hero-role">{profile.headline}</p>
@@ -315,9 +316,9 @@ export default function AboutPage() {
               {profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
             <div className="about-hero-socials">
-              <a href={links.scholar} target="_blank" rel="noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a>
-              <a href={links.github} target="_blank" rel="noreferrer"><img src="/Rectangle10.png" alt="" /><span>GitHub</span></a>
-              <a href={links.linkedin} target="_blank" rel="noreferrer"><img src="/Rectangle9.png" alt="" /><span>LinkedIn</span></a>
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer"><img src="/Rectangle9.png" alt="" /><span>LinkedIn</span></a>
+              <a href={links.github} target="_blank" rel="noopener noreferrer"><img src="/Rectangle10.png" alt="" /><span>GitHub</span></a>
+              <a href={links.scholar} target="_blank" rel="noopener noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a>
             </div>
           </div>
         </div>
@@ -325,21 +326,23 @@ export default function AboutPage() {
 
       <section className="about-metrics" aria-label="Professional highlights">
         <div className="container about-metrics-grid">
-          <div><strong>{projects.length}</strong><span>Portfolio projects</span></div>
-          <div><strong>1</strong><span>Best paper award</span></div>
-          <div><strong>3+</strong><span>Years in AI research</span></div>
+          <div><strong>{projects.length}</strong><span>Software &amp; AI projects</span></div>
+          <div><strong>1</strong><span>ICDMIS 2024 Best Paper</span></div>
+          <div><strong>3+</strong><span>Years building &amp; research</span></div>
           <div><strong>{publications.length}</strong><span>Listed publications</span></div>
         </div>
       </section>
 
+      <SoftwareEngineeringSection tone="white" />
+
       <section className="section cream about-journey-section">
         <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">Professional journey</span><h2>Education, research & experience</h2></div><p className="about-heading-note">A path shaped by academic research, community leadership, and production software development.</p></div>
+          <div className="section-heading"><div><span className="eyebrow">Career &amp; education timeline</span><h2>Experience, education &amp; milestones</h2></div><p className="about-heading-note">Production software engineering in Bangladesh alongside East West University CSE credentials and peer-reviewed AI research.</p></div>
           <div className="about-journey">
             {milestones.map(({ icon: Icon, ...item }) => (
               <article className="about-journey-item" key={`${item.period}-${item.title}`}>
                 <time>{item.period}</time><span className="about-journey-icon"><Icon /></span>
-                <div><h3>{item.title}</h3><p className="about-organization">{item.organization}</p><p>{item.description}</p>{item.link && <a href={item.link} target="_blank" rel="noreferrer">View organization <ExternalLink /></a>}</div>
+                <div><h3>{item.title}</h3><p className="about-organization">{item.organization}</p><p>{item.description}</p>{item.link && <a href={item.link} target="_blank" rel="noopener noreferrer">View organization <ExternalLink /></a>}</div>
               </article>
             ))}
           </div>
@@ -348,11 +351,11 @@ export default function AboutPage() {
 
       <section className="section about-story-section">
         <div className="container about-story-grid">
-          <div className="about-section-intro"><span className="eyebrow">Who I am</span><h2>Research thinking. Product mindset.</h2></div>
+          <div className="about-section-intro"><span className="eyebrow">Who I am</span><h2>Software engineering. Research rigor.</h2></div>
           <div className="about-story-copy">
-            <p className="about-story-lead">I am Md. Sanwarul Islam (also known professionally as Sanwar Islam and Sanwarul Islam), a Bangladesh-based AI/ML engineer and researcher holding a BSc in Computer Science and Engineering from East West University.</p>
-            <p>My academic work spans artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing. This research led to {publications.length} listed Springer and IEEE publications, highlighted by our <a href={links.award} target="_blank" rel="noreferrer">ICDMIS 2024 Best Paper Award announcement at East West University</a> for our Springer 3D-CNN glioblastoma prediction study.</p>
-            <p>Alongside academic research, I work in software engineering delivering full-stack web platforms and data products, pairing careful experimentation and transparent metrics with dependable production code.</p>
+            <p className="about-story-lead">I am Md. Sanwarul Islam (also known professionally as Sanwar Islam and Sanwarul Islam), a Bangladesh-based Software Engineer, AI/ML Engineer, and researcher educated in Computer Science and Engineering at East West University.</p>
+            <p>In software engineering, I build full-stack web applications and frontend systems with React, TypeScript, Next.js, Astro, Go, PostgreSQL, and Firebase—serving as a Software Engineer at Fame IT Networks LTD and previously as a Full-Stack Developer at Softvence, including work across Upasham Plus healthcare workflows and production web platforms.</p>
+            <p>In AI and machine learning research, my work spans computer vision, medical AI, green machine learning, and sustainable computing, producing {publications.length} listed Springer and IEEE publications and the <a href={links.award} target="_blank" rel="noopener noreferrer">ICDMIS 2024 Best Paper Award at East West University</a> for our Springer 3D-CNN glioblastoma prediction study.</p>
             <div className="about-values">
               <div><strong>01</strong><span><b>Evidence first</b> Decisions grounded in reproducible analysis.</span></div>
               <div><strong>02</strong><span><b>Human impact</b> Technology designed around real needs.</span></div>
@@ -468,9 +471,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section about-research-section">
+      <section id="ai-ml-expertise" className="section about-research-section" aria-labelledby="ai-ml-expertise-title">
         <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">Research interests</span><h2>Questions worth investigating</h2></div><Link className="text-link" to="/research">Research portfolio <ArrowRight /></Link></div>
+          <div className="section-heading"><div><span className="eyebrow">B · AI/ML engineering &amp; research</span><h2 id="ai-ml-expertise-title">Artificial intelligence, vision &amp; green ML</h2></div><Link className="text-link" to="/research">Research portfolio <ArrowRight /></Link></div>
           <div className="about-interest-grid">
             {researchInterests.map(({ icon: Icon, ...interest }, index) => <article key={interest.title}><span className="about-interest-number">0{index + 1}</span><Icon /><h3>{interest.title}</h3><p>{interest.text}</p></article>)}
           </div>
@@ -479,22 +482,15 @@ export default function AboutPage() {
 
       <section className="section about-skills-section">
         <div className="container">
-          <div className="about-skills-heading"><div><span className="eyebrow light">Technical expertise</span><h2>Tools for research and production.</h2><p>A balanced toolkit spanning model development, analytical workflows, software engineering, and academic communication.</p></div><div className="about-strengths">{strengths.map(([name, value]) => <div key={name}><span><b>{name}</b><em>{value}%</em></span><div role="progressbar" aria-label={name} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${value}%` }} /></div></div>)}</div></div>
+          <div className="about-skills-heading"><div><span className="eyebrow light">Technical expertise</span><h2>Tools for production software and AI research.</h2><p>A balanced engineering stack spanning TypeScript, React, Next.js, Go, and PostgreSQL alongside machine learning and peer-reviewed research practice.</p></div><div className="about-strengths">{strengths.map(([name, value]) => <div key={name}><span><b>{name}</b><em>{value}%</em></span><div role="progressbar" aria-label={name} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${value}%` }} /></div></div>)}</div></div>
           <div className="about-skill-groups">{skillGroups.map(({ icon: Icon, ...group }) => <article key={group.title}><Icon /><h3>{group.title}</h3><div>{group.skills.map((skill) => <span key={skill}>{skill}</span>)}</div></article>)}</div>
         </div>
       </section>
 
-      <section className="section warm about-highlights-section">
-        <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">Achievements</span><h2>Selected highlights</h2></div><Link className="text-link" to="/publications">View publications <ArrowRight aria-hidden="true" /></Link></div>
-          <div className="about-highlight-grid">{highlights.map((highlight) => <article key={highlight.label}><strong>{highlight.value}</strong><h3>{highlight.label}</h3><p>{highlight.detail}</p></article>)}</div>
-        </div>
-      </section>
-
-      <section className="section cream about-selected-pubs" aria-labelledby="about-selected-pubs-title">
+      <section id="research-publications" className="section cream about-selected-pubs" aria-labelledby="about-selected-pubs-title">
         <div className="container">
           <div className="section-heading">
-            <div><span className="eyebrow">Selected publications</span><h2 id="about-selected-pubs-title">Peer-reviewed research</h2></div>
+            <div><span className="eyebrow">C · Research &amp; academic publications</span><h2 id="about-selected-pubs-title">Peer-reviewed publications</h2></div>
             <Link className="text-link" to="/publications">All {publications.length} publications <ArrowRight aria-hidden="true" /></Link>
           </div>
           <div className="about-selected-grid">
@@ -511,6 +507,13 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="awards-achievements" className="section warm about-highlights-section" aria-labelledby="awards-achievements-title">
+        <div className="container">
+          <div className="section-heading"><div><span className="eyebrow">D · Awards &amp; achievements</span><h2 id="awards-achievements-title">Recognition &amp; milestones</h2></div><a className="text-link" href={links.award} target="_blank" rel="noopener noreferrer">EWU award notice <ArrowUpRight aria-hidden="true" /></a></div>
+          <div className="about-highlight-grid">{highlights.map((highlight) => <article key={highlight.label}><strong>{highlight.value}</strong><h3>{highlight.label}</h3><p>{highlight.detail}</p></article>)}</div>
         </div>
       </section>
 

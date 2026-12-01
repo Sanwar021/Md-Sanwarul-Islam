@@ -1,24 +1,26 @@
 # Md. Sanwarul Islam
 
-**AI/ML Engineer | Researcher | Computer Vision**  
+**Software Engineer | AI/ML Engineer | Researcher**  
 Also known as **Sanwar Islam** · **Sanwarul Islam** · Bangladesh
 
-Official academic and engineering portfolio of **Md. Sanwarul Islam** (also known professionally as **Sanwar Islam**), a Bangladesh-based AI/ML Engineer and BSc in Computer Science and Engineering graduate from **East West University** specializing in artificial intelligence, machine learning, computer vision, medical AI, deep learning, green machine learning, sustainable computing, and software engineering.
+Official professional and academic portfolio of **Md. Sanwarul Islam** (also known professionally as **Sanwar Islam**), a Bangladesh-based **Software Engineer**, **AI/ML Engineer**, and **Researcher** educated in Computer Science and Engineering at **East West University**. Focus areas include full-stack web engineering (TypeScript, React, Next.js, Astro, Go, PostgreSQL), artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing.
 
-## Recommended GitHub Profile Settings (`@Sanwar021`)
+## Recommended External Profile Settings
 
-- **Display Name:** `Md. Sanwarul Islam`
-- **Bio:** `AI/ML Engineer | Researcher | Computer Vision | Green AI | East West University`
-- **Website:** `https://md-sanwarul-islam.vercel.app/`
+- **GitHub (`@Sanwar021`) Display Name:** `Md. Sanwarul Islam`
+- **GitHub Bio:** `Software Engineer | AI/ML Engineer | Researcher | TypeScript · React · ML · East West University`
+- **GitHub Website:** `https://md-sanwarul-islam.vercel.app/`
+- **Facebook Bio:** `Md. Sanwarul Islam | Sanwar Islam. Software Engineer, AI/ML Engineer and Researcher. Bangladesh. Official website: https://md-sanwarul-islam.vercel.app/`
+- **Instagram Bio:** `Sanwar Islam | Software Engineer • AI/ML Engineer • Researcher. Bangladesh. Portfolio: md-sanwarul-islam.vercel.app`
 
 ## Verified Online Profiles
 
 - **Personal Website:** [https://md-sanwarul-islam.vercel.app/](https://md-sanwarul-islam.vercel.app/)
 - **About & Full Identity Page:** [https://md-sanwarul-islam.vercel.app/about](https://md-sanwarul-islam.vercel.app/about)
+- **LinkedIn:** [https://www.linkedin.com/in/sanwarislam17/](https://www.linkedin.com/in/sanwarislam17/)
 - **Google Scholar:** [https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en](https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en)
 - **GitHub:** [https://github.com/Sanwar021](https://github.com/Sanwar021)
 - **ResearchGate:** [https://www.researchgate.net/profile/Md-Islam-2707](https://www.researchgate.net/profile/Md-Islam-2707)
-- **LinkedIn:** [https://www.linkedin.com/in/sanwarislam17/](https://www.linkedin.com/in/sanwarislam17/)
 - **Instagram:** [https://www.instagram.com/mr.raw420_/](https://www.instagram.com/mr.raw420_/)
 - **Facebook:** [https://www.facebook.com/sanwar.islam.2024/](https://www.facebook.com/sanwar.islam.2024/)
 - **Recognition:** [East West University — Best Paper Award at ICDMIS 2024](https://fse.ewubd.edu/achievement-details/cse-students-won-two-springer-icdmis-2024-best-paper-awards)
@@ -27,7 +29,7 @@ Official academic and engineering portfolio of **Md. Sanwarul Islam** (also know
 
 ## Project Overview
 
-This portfolio documents Md. Sanwarul Islam’s (`Sanwar Islam`) academic research, Springer and IEEE publications, AI/ML engineering systems, software projects, and leadership experience at East West University. Every core route (`/`, `/about`, `/research`, `/publications`, `/projects`) is statically prerendered to semantic HTML via Astro with interactive React islands, per-route canonical and social metadata, canonical Schema.org JSON-LD (`https://md-sanwarul-islam.vercel.app/#person`, `WebSite`, `ProfilePage`, `CollectionPage` / `ScholarlyArticle`), `robots.txt`, and `sitemap.xml`.
+This portfolio documents Md. Sanwarul Islam’s (`Sanwar Islam`) software engineering career (`Fame IT Networks LTD`, `Softvence`), production full-stack applications, academic research, Springer and IEEE publications, and East West University CSE credentials. Every core route (`/`, `/about`, `/research`, `/publications`, `/projects`) is statically prerendered to semantic HTML via Astro with interactive React islands, per-route canonical and social metadata, canonical Schema.org JSON-LD (`https://md-sanwarul-islam.vercel.app/#person`, `WebSite`, `ProfilePage`, `CollectionPage` / `ScholarlyArticle`), `robots.txt`, and `sitemap.xml`.
 
 ## Technology Stack
 

@@ -3,21 +3,21 @@ import Layout from "../Layout.astro";
 import AboutPage from "../../src/pages/AboutPage";
 import { personJsonLd, profile, publications, siteUrl } from "../../src/data/portfolio";
 
-const description = `About Md. Sanwarul Islam (Sanwar Islam), an AI/ML engineer and researcher in Bangladesh with a BSc in CSE from East West University, ICDMIS 2024 Best Paper Award recognition, and ${publications.length} Springer and IEEE publications.`;
+const description = `About Md. Sanwarul Islam (Sanwar Islam), a Bangladesh-based Software Engineer at Fame IT Networks LTD, AI/ML Engineer, and East West University CSE researcher with ${publications.length} Springer and IEEE publications and the ICDMIS 2024 Best Paper Award.`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "@id": `${siteUrl}/about#profilepage`,
   url: `${siteUrl}/about`,
-  name: `About ${profile.name} (Sanwar Islam)`,
+  name: `About ${profile.name} (Sanwar Islam) — ${profile.headline}`,
   description,
   inLanguage: "en",
   mainEntity: personJsonLd,
 };
 ---
 <Layout
-  title={`About ${profile.name} (Sanwar Islam) — ${profile.headline}`}
+  title={`About ${profile.name} (Sanwar Islam) | ${profile.headline}`}
   description={description}
   ogType="profile"
   ogImage="/graduation-gallery-img_9464.jpg"

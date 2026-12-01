@@ -29,9 +29,20 @@ export const officialProfiles: OfficialProfile[] = [
     platform: "Personal Website",
     url: links.portfolio,
     handle: "md-sanwarul-islam.vercel.app",
-    description: "Official portfolio, biography, research areas, publications, and engineering work of Md. Sanwarul Islam (Sanwar Islam).",
+    description:
+      "Official portfolio of Md. Sanwarul Islam (Sanwar Islam) — Software Engineer, AI/ML Engineer & Researcher in Bangladesh.",
     ariaLabel: "Personal Website — Official portfolio of Md. Sanwarul Islam (Sanwar Islam)",
     isExternal: false,
+  },
+  {
+    id: "linkedin",
+    platform: "LinkedIn",
+    url: links.linkedin,
+    handle: "in/sanwarislam17",
+    description:
+      "Software engineering career, AI/ML work, East West University CSE education, and professional network.",
+    ariaLabel: "LinkedIn — Official profile of Md. Sanwarul Islam (in/sanwarislam17) (opens in a new tab)",
+    isExternal: true,
   },
   {
     id: "scholar",
@@ -47,7 +58,7 @@ export const officialProfiles: OfficialProfile[] = [
     platform: "GitHub",
     url: links.github,
     handle: "github.com/Sanwar021",
-    description: "Open-source machine learning experiments, Python models, and full-stack software repositories.",
+    description: "Full-stack React, TypeScript, Go, Python software repositories and machine learning experiments.",
     ariaLabel: "GitHub — Official @Sanwar021 repositories of Md. Sanwarul Islam (opens in a new tab)",
     isExternal: true,
   },
@@ -56,17 +67,8 @@ export const officialProfiles: OfficialProfile[] = [
     platform: "ResearchGate",
     url: links.researchgate,
     handle: "profile/Md-Islam-2707",
-    description: "Research network presence, pre-prints, and academic publication records.",
+    description: "ResearchGate academic profile, published conference chapters, and full-text articles.",
     ariaLabel: "ResearchGate — Official research profile of Md. Sanwarul Islam (opens in a new tab)",
-    isExternal: true,
-  },
-  {
-    id: "linkedin",
-    platform: "LinkedIn",
-    url: links.linkedin,
-    handle: "in/sanwarislam17",
-    description: "Engineering experience, East West University CSE credentials, and professional network.",
-    ariaLabel: "LinkedIn — Official professional profile of Md. Sanwarul Islam (opens in a new tab)",
     isExternal: true,
   },
   {
@@ -74,8 +76,9 @@ export const officialProfiles: OfficialProfile[] = [
     platform: "Instagram",
     url: links.instagram,
     handle: "@mr.raw420_",
-    description: "Official verified personal updates and campus milestones.",
-    ariaLabel: "Instagram — Official @mr.raw420_ profile of Md. Sanwarul Islam (opens in a new tab)",
+    description:
+      "Official Instagram profile of Md. Sanwarul Islam (Sanwar Islam) — Software Engineer, AI/ML Engineer & East West University CSE graduate.",
+    ariaLabel: "Instagram — Official profile of Md. Sanwarul Islam (@mr.raw420_) (opens in a new tab)",
     isExternal: true,
   },
   {
@@ -83,13 +86,72 @@ export const officialProfiles: OfficialProfile[] = [
     platform: "Facebook",
     url: links.facebook,
     handle: "sanwar.islam.2024",
-    description: "Official personal Facebook profile for Md. Sanwarul Islam.",
-    ariaLabel: "Facebook — Official profile of Md. Sanwarul Islam (opens in a new tab)",
+    description:
+      "Official Facebook profile of Md. Sanwarul Islam (Sanwar Islam) — Software Engineer, AI/ML Engineer & Researcher in Bangladesh.",
+    ariaLabel: "Facebook — Official profile of Md. Sanwarul Islam (sanwar.islam.2024) (opens in a new tab)",
     isExternal: true,
   },
 ];
 
 export const verifiedProfiles = officialProfiles.map((item) => item.url);
+
+export type ExperienceItem = {
+  period: string;
+  role: string;
+  organization: string;
+  organizationUrl: string;
+  summary: string;
+  responsibilities: string[];
+  stack: string[];
+};
+
+export const softwareExperience: ExperienceItem[] = [
+  {
+    period: "Feb 2026 — Present",
+    role: "Software Engineer",
+    organization: "Fame IT Networks LTD",
+    organizationUrl: "https://famenetworks.net/",
+    summary:
+      "Developing production full-stack web, healthcare, and business software applications in Bangladesh.",
+    responsibilities: [
+      "Developing and maintaining full-stack web applications using React, TypeScript, Next.js, Vite, Astro, Go, PostgreSQL, and Firebase.",
+      "Building telemedicine workflows, role-based access controls, and digital prescription-management products within the Upasham healthcare ecosystem.",
+      "Shipping responsive multi-page company, service-business, and hospitality property management web platforms with REST API integrations.",
+    ],
+    stack: ["TypeScript", "React", "Next.js", "Astro", "Go", "PostgreSQL", "Firebase", "REST APIs"],
+  },
+  {
+    period: "Nov 2025 — Jan 2026",
+    role: "Full-Stack Developer",
+    organization: "Softvence",
+    organizationUrl: "https://softvence.agency/",
+    summary:
+      "Delivered frontend and full-stack web application features across collaborative engineering teams.",
+    responsibilities: [
+      "Engineered responsive frontend interfaces and reusable UI components with modern JavaScript, TypeScript, and React.",
+      "Integrated backend REST APIs and relational database workflows to deliver production-ready client applications.",
+    ],
+    stack: ["JavaScript", "TypeScript", "React", "Node.js", "REST APIs", "Responsive UI"],
+  },
+];
+
+export const softwareTechnologies = [
+  "Software Engineering",
+  "Frontend Development",
+  "Web Application Development",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Astro",
+  "Vite",
+  "Go",
+  "Python",
+  "PostgreSQL",
+  "Firebase",
+  "REST APIs",
+];
 
 export type Publication = {
   title: string;
@@ -226,7 +288,8 @@ export const profile = {
   name: "Md. Sanwarul Islam",
   akaText: "Also known professionally as Sanwar Islam.",
   alternateName: ["Sanwar Islam", "Sanwarul Islam", "Md Sanwarul Islam"],
-  headline: "AI/ML Engineer | Researcher | Computer Vision",
+  headline: "Software Engineer | AI/ML Engineer | Researcher",
+  schemaJobTitle: "Software Engineer, AI/ML Engineer and Researcher",
   siteUrl,
   portfolioUrl: links.portfolio,
   repoUrl: "https://github.com/Sanwar021/Md-Sanwarul-Islam",
@@ -239,21 +302,26 @@ export const profile = {
     url: "https://famenetworks.net/",
   },
   shortBio:
-    "Md. Sanwarul Islam, professionally known as Sanwar Islam, is a Bangladesh-based AI/ML Engineer and researcher from East West University, specializing in machine learning, computer vision, medical AI and sustainable computing.",
+    "Meet Md. Sanwarul Islam, also known as Sanwar Islam — a Software Engineer, AI/ML Engineer and researcher from Bangladesh, educated at East West University.",
   bioParagraphs: [
-    "Md. Sanwarul Islam, also known professionally as Sanwar Islam, is an AI/ML engineer and researcher from Bangladesh with an academic background in Computer Science and Engineering from East West University.",
-    "Specializing in artificial intelligence, machine learning, deep learning, computer vision, and medical AI, he co-authored the ICDMIS 2024 Best Paper Award-winning Springer 3D-CNN study on glioblastoma prediction alongside work in green machine learning and sustainable computing.",
-    `With ${publications.length} listed publications across Springer and IEEE venues and practical software engineering experience, he builds measurable, reliable AI systems and full-stack software.`,
+    "Md. Sanwarul Islam, also known professionally as Sanwar Islam, is a Bangladesh-based Software Engineer, AI/ML Engineer and researcher. He has a background in Computer Science and Engineering from East West University, with professional interests spanning software engineering, web development, artificial intelligence, machine learning, computer vision and sustainable computing.",
+    "In software engineering, he builds production web, telemedicine, and business software systems using React, TypeScript, JavaScript, Next.js, Astro, Go, and PostgreSQL—working as a Software Engineer at Fame IT Networks LTD and previously as a Full-Stack Developer at Softvence.",
+    `In AI and machine learning research, he has ${publications.length} listed publications across Springer and IEEE venues in medical AI, computer vision, and green machine learning, recognized with the Best Paper Award at ICDMIS 2024.`,
   ],
   knowsAbout: [
-    "Artificial Intelligence",
+    "Software Engineering",
+    "Frontend Development",
+    "Web Application Development",
+    "JavaScript",
+    "TypeScript",
+    "React",
     "Machine Learning",
+    "Artificial Intelligence",
+    "Deep Learning",
     "Computer Vision",
     "Medical AI",
-    "Deep Learning",
-    "Green Machine Learning",
     "Sustainable Computing",
-    "Software Engineering",
+    "Green Machine Learning",
   ],
 };
 
@@ -268,7 +336,7 @@ export const personJsonLd = {
   mainEntityOfPage: `${siteUrl}/about`,
   image: `${siteUrl}/graduation-gallery-img_9464.jpg`,
   description: profile.shortBio,
-  jobTitle: profile.headline,
+  jobTitle: profile.schemaJobTitle,
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "East West University",

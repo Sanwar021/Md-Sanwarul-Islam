@@ -38,7 +38,7 @@ export default function Navbar({ pathname = "/" }: { pathname?: string }) {
     <div id="portfolio-menu" className="portfolio-menu" hidden={!open}>
       <div className="menu-caption"><strong>Portfolio navigation</strong><span>{profile.name} · {profile.headline}</span></div>
       <nav aria-label="Portfolio navigation">{pageLinks}<a href={links.scholar}>Google Scholar</a><a href={`mailto:${profile.email}`}>Contact</a></nav>
-      <div className="menu-caption menu-foot"><span>AI research · Machine learning · Full-stack engineering</span><span>{profile.location}</span></div>
+      <div className="menu-caption menu-foot"><span>Software Engineer · AI/ML Engineer · Researcher</span><span>{profile.location}</span></div>
     </div>
   </header>;
 }

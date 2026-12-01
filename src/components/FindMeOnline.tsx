@@ -61,18 +61,18 @@ type Props = {
 export default function FindMeOnline({ tone = "white", showDirectEmail = false }: Props) {
   return (
     <section
-      id="find-me-online"
+      id="official-profiles"
       className={tone === "cream" ? "section cream find-me-section" : "section find-me-section"}
-      aria-labelledby="find-me-online-title"
+      aria-labelledby="official-profiles-title"
     >
       <div className="container">
         <div className="section-heading">
           <div>
             <span className="eyebrow">Verified online identity</span>
-            <h2 id="find-me-online-title">Find Me Online</h2>
+            <h2 id="official-profiles-title">Official Social &amp; Professional Profiles</h2>
           </div>
           <p className="find-me-lead">
-            Official accounts of <strong>{profile.name}</strong> ({profile.alternateName[0]} · {profile.alternateName[1]}), AI/ML Engineer &amp; Researcher from Bangladesh.
+            Official accounts of <strong>{profile.name}</strong> ({profile.alternateName[0]} · {profile.alternateName[1]}) — Software Engineer, AI/ML Engineer &amp; Researcher from Bangladesh, including official Facebook and Instagram profiles.
           </p>
         </div>
 
