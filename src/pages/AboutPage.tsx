@@ -14,6 +14,8 @@ import {
   Mail,
   MapPin,
   Microscope,
+  Pause,
+  Play,
   ScanSearch,
   Sprout,
   Users,
@@ -266,18 +268,29 @@ const clubMoments = [
 export default function AboutPage() {
   const [activeMoment, setActiveMoment] = useState(0);
   const [activeClubMoment, setActiveClubMoment] = useState(0);
+  const [pausedMoment, setPausedMoment] = useState(false);
+  const [pausedClub, setPausedClub] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || pausedMoment) return;
     const timer = window.setInterval(() => setActiveMoment((current) => (current + 1) % convocationMoments.length), 5500);
     return () => window.clearInterval(timer);
-  }, [activeMoment]);
+  }, [activeMoment, pausedMoment, prefersReducedMotion]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion || pausedClub) return;
     const timer = window.setInterval(() => setActiveClubMoment((current) => (current + 1) % clubMoments.length), 5200);
     return () => window.clearInterval(timer);
-  }, [activeClubMoment]);
+  }, [activeClubMoment, pausedClub, prefersReducedMotion]);
 
   const showPreviousMoment = () => setActiveMoment((current) => (current - 1 + convocationMoments.length) % convocationMoments.length);
   const showNextMoment = () => setActiveMoment((current) => (current + 1) % convocationMoments.length);
@@ -289,7 +302,7 @@ export default function AboutPage() {
       <section className="about-profile-hero">
         <div className="container about-profile-grid">
           <div className="about-profile-visual reveal delay-1">
-            <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt={profile.name} loading="eager" decoding="async" /></div>
+            <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt={profile.name} sizes="(max-width: 820px) 88vw, (max-width: 1120px) 360px, 440px" loading="eager" decoding="async" /></div>
           </div>
           <div className="about-profile-copy reveal">
             <span className="eyebrow light">B.Sc. in CSE · East West University</span>
@@ -358,7 +371,7 @@ export default function AboutPage() {
 
           <div className="graduation-feature reveal delay-1">
             <figure className="graduation-photo">
-              <img src="/graduation-east-west-university.jpg" alt="Md Sanwarul Islam receiving his graduation certificate at East West University" loading="lazy" decoding="async" />
+              <img src="/graduation-east-west-university.jpg" alt="Md Sanwarul Islam receiving his graduation certificate at East West University" sizes="(max-width: 820px) 100vw, 720px" loading="lazy" decoding="async" />
               <figcaption><span>East West University</span><strong>B.Sc. in Computer Science &amp; Engineering</strong></figcaption>
             </figure>
             <div className="graduation-quote">
@@ -405,13 +418,13 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="convocation-carousel" aria-roledescription="carousel" aria-label="Convocation memories">
+          <div className={`convocation-carousel${pausedMoment || prefersReducedMotion ? " is-paused" : ""}`} aria-roledescription="carousel" aria-label="Convocation memories">
             <div className="convocation-carousel-stage">
               {convocationMoments.map((moment, index) => (
                 <article className={`convocation-slide${index === activeMoment ? " active" : ""}`} key={moment.image} aria-hidden={index !== activeMoment}>
                   <div className="convocation-slide-media">
-                    <img className="convocation-slide-backdrop" src={moment.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-                    <img className="convocation-slide-image" src={moment.image} alt={moment.alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                    <img className="convocation-slide-backdrop" src={moment.image} alt="" aria-hidden="true" sizes="(max-width: 820px) 100vw, 620px" loading="lazy" decoding="async" />
+                    <img className="convocation-slide-image" src={moment.image} alt={moment.alt} sizes="(max-width: 820px) 100vw, 620px" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
                   </div>
                   <div className="convocation-slide-copy">
                     <span className="convocation-slide-number">{String(index + 1).padStart(2, "0")} / {String(convocationMoments.length).padStart(2, "0")}</span>
@@ -431,8 +444,9 @@ export default function AboutPage() {
                 ))}
               </div>
               <div className="convocation-carousel-arrows">
-                <button type="button" onClick={showPreviousMoment} aria-label="Show previous convocation memory"><ChevronLeft /></button>
-                <button type="button" onClick={showNextMoment} aria-label="Show next convocation memory"><ChevronRight /></button>
+                <button type="button" onClick={() => setPausedMoment((p) => !p)} aria-pressed={pausedMoment} aria-label={pausedMoment ? "Resume convocation slideshow" : "Pause convocation slideshow"}>{pausedMoment ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>
+                <button type="button" onClick={showPreviousMoment} aria-label="Show previous convocation memory"><ChevronLeft aria-hidden="true" /></button>
+                <button type="button" onClick={showNextMoment} aria-label="Show next convocation memory"><ChevronRight aria-hidden="true" /></button>
               </div>
             </div>
           </div>
@@ -489,12 +503,12 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="club-journey-carousel" aria-roledescription="carousel" aria-label="Club journey memories">
+          <div className={`club-journey-carousel${pausedClub || prefersReducedMotion ? " is-paused" : ""}`} aria-roledescription="carousel" aria-label="Club journey memories">
             <div className="club-journey-stage">
               {clubMoments.map((moment, index) => (
                 <article className={`club-journey-slide${index === activeClubMoment ? " active" : ""}`} key={moment.image} aria-hidden={index !== activeClubMoment}>
                   <div className="club-journey-media">
-                    <img src={moment.image} alt={moment.alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                    <img src={moment.image} alt={moment.alt} sizes="(max-width: 820px) 100vw, 680px" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
                   </div>
                   <div className="club-journey-copy">
                     <span className="club-journey-count">{String(index + 1).padStart(2, "0")} / {String(clubMoments.length).padStart(2, "0")}</span>
@@ -514,8 +528,9 @@ export default function AboutPage() {
                 ))}
               </div>
               <div className="club-journey-arrows">
-                <button type="button" onClick={showPreviousClubMoment} aria-label="Show previous club memory"><ChevronLeft /></button>
-                <button type="button" onClick={showNextClubMoment} aria-label="Show next club memory"><ChevronRight /></button>
+                <button type="button" onClick={() => setPausedClub((p) => !p)} aria-pressed={pausedClub} aria-label={pausedClub ? "Resume club slideshow" : "Pause club slideshow"}>{pausedClub ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>
+                <button type="button" onClick={showPreviousClubMoment} aria-label="Show previous club memory"><ChevronLeft aria-hidden="true" /></button>
+                <button type="button" onClick={showNextClubMoment} aria-label="Show next club memory"><ChevronRight aria-hidden="true" /></button>
               </div>
             </div>
           </div>
