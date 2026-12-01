@@ -1,11 +1,24 @@
 ---
 import Layout from "../Layout.astro";
 import ProjectsPage from "../../src/pages/ProjectsPage";
-import { profile, projects } from "../../src/data/portfolio";
+import { personId, profile, projects, siteUrl } from "../../src/data/portfolio";
+
+const description = `Explore ${projects.length} applied AI, machine learning, healthcare, and full-stack software engineering projects by ${profile.name}.`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${siteUrl}/projects#collection`,
+  url: `${siteUrl}/projects`,
+  name: `Software Engineering and AI/ML Projects | ${profile.name}`,
+  description,
+  about: { "@id": personId },
+  numberOfItems: projects.length,
+};
 ---
 <Layout
   title={`Projects (${projects.length}) — AI, ML & Software Engineering | ${profile.name}`}
-  description={`Explore ${projects.length} applied AI, machine learning, healthcare, and full-stack software engineering projects by ${profile.name}.`}
+  description={description}
+  jsonLd={jsonLd}
 >
   <ProjectsPage client:load />
 </Layout>

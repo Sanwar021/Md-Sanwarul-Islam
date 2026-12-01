@@ -1,11 +1,23 @@
 ---
 import Layout from "../Layout.astro";
 import ResearchPage from "../../src/pages/ResearchPage";
-import { profile, publications } from "../../src/data/portfolio";
+import { personId, profile, publications, siteUrl } from "../../src/data/portfolio";
+
+const description = `Research by ${profile.name} (Sanwar Islam) in Bangladesh across artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing (${publications.length} publications).`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${siteUrl}/research#collection`,
+  url: `${siteUrl}/research`,
+  name: `Research | ${profile.name} (Sanwar Islam)`,
+  description,
+  about: { "@id": personId },
+};
 ---
 <Layout
   title={`Research — Computer Vision, Medical AI & Sustainable Computing | ${profile.name}`}
-  description={`Research by ${profile.name} (Sanwar Islam) in Bangladesh across artificial intelligence, machine learning, computer vision, medical AI, green machine learning, and sustainable computing (${publications.length} publications).`}
+  description={description}
+  jsonLd={jsonLd}
 >
   <ResearchPage client:load />
 </Layout>

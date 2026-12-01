@@ -304,7 +304,7 @@ export const profile = {
   shortBio:
     "Meet Md. Sanwarul Islam, also known as Sanwar Islam — a Software Engineer, AI/ML Engineer and researcher from Bangladesh, educated at East West University.",
   bioParagraphs: [
-    "Md. Sanwarul Islam, also known professionally as Sanwar Islam, is a Bangladesh-based Software Engineer, AI/ML Engineer and researcher. He has a background in Computer Science and Engineering from East West University, with professional interests spanning software engineering, web development, artificial intelligence, machine learning, computer vision and sustainable computing.",
+    "Md. Sanwarul Islam, also known as Sanwar Islam, is a Bangladesh-based Software Engineer, AI/ML Engineer and researcher with a Computer Science and Engineering background from East West University. His professional work and interests span software engineering, web development, artificial intelligence, machine learning, computer vision, medical AI and sustainable computing.",
     "In software engineering, he builds production web, telemedicine, and business software systems using React, TypeScript, JavaScript, Next.js, Astro, Go, and PostgreSQL—working as a Software Engineer at Fame IT Networks LTD and previously as a Full-Stack Developer at Softvence.",
     `In AI and machine learning research, he has ${publications.length} listed publications across Springer and IEEE venues in medical AI, computer vision, and green machine learning, recognized with the Best Paper Award at ICDMIS 2024.`,
   ],
@@ -328,6 +328,7 @@ export const profile = {
 export const personId = `${siteUrl}/#person`;
 
 export const personJsonLd = {
+  "@context": "https://schema.org",
   "@type": "Person",
   "@id": personId,
   name: profile.name,
@@ -336,7 +337,7 @@ export const personJsonLd = {
   mainEntityOfPage: `${siteUrl}/about`,
   image: `${siteUrl}/graduation-gallery-img_9464.jpg`,
   description: profile.shortBio,
-  jobTitle: profile.schemaJobTitle,
+  jobTitle: `${profile.schemaJobTitle}.`,
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "East West University",
