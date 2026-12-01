@@ -3,6 +3,7 @@ import { SEO } from "astro-seo";
 import { ClientRouter } from "astro:transitions";
 import Navbar from "../src/components/Navbar";
 import Footer from "../src/components/Footer";
+import LoadingSignature from "../src/components/LoadingSignature";
 import { profile } from "../src/data/portfolio";
 import "../src/index.css";
 
@@ -65,7 +66,7 @@ const imageUrl = new URL(ogImage, Astro.site).href;
 </head><body><div id="root">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <Navbar client:load pathname={pathname} />
-  <div id="route-veil" aria-hidden="true" transition:persist><div class="loading-signature"><img src="/sanwar-mark-256.png" width="82" height="82" alt="" /><span></span></div></div>
+  <div id="route-veil" aria-hidden="true" transition:persist><LoadingSignature /></div>
   <main id="main-content"><slot /></main>
   <Footer />
 </div>
@@ -79,7 +80,7 @@ const imageUrl = new URL(ogImage, Astro.site).href;
     navigation.loader = async () => {
       veil?.classList.add("visible");
       try {
-        await Promise.all([loader(), new Promise(resolve => setTimeout(resolve, 620))]);
+        await Promise.all([loader(), new Promise(resolve => setTimeout(resolve, 980))]);
       } finally {
         veil?.classList.remove("visible");
       }
