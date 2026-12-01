@@ -29,7 +29,8 @@ const {
   jsonLd,
 } = Astro.props;
 
-const pathname = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, "").replace(/\.html$/, "");
+const pathname = normalizedPath === "" ? "/" : normalizedPath;
 const canonical = new URL(pathname, Astro.site).href;
 const imageUrl = new URL(ogImage, Astro.site).href;
 ---

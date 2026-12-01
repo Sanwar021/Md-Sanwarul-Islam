@@ -23,40 +23,6 @@ export const verifiedProfiles = [
   links.facebook,
 ];
 
-export const profile = {
-  name: "Md. Sanwarul Islam",
-  alternateName: ["Md Sanwarul Islam", "Sanwar Islam"],
-  headline: "AI/ML Engineer | Researcher | Computer Vision & Sustainable AI",
-  siteUrl,
-  portfolioUrl: links.portfolio,
-  repoUrl: "https://github.com/Sanwar021/Md-Sanwarul-Islam",
-  email: "sanwarislam84193@gmail.com",
-  location: "Dhaka, Bangladesh",
-  education: "B.Sc. in Computer Science and Engineering, East West University",
-  employer: {
-    name: "Fame IT Networks LTD",
-    url: "https://famenetworks.net/",
-  },
-  shortBio:
-    "Md. Sanwarul Islam is an AI/ML Engineer and Computer Science and Engineering graduate (B.Sc.) from East West University specializing in machine learning, computer vision, medical AI, Sustainable and Green Machine Learning, academic research, and full-stack software engineering.",
-  bioParagraphs: [
-    "I am an AI/ML Engineer and Computer Science and Engineering graduate (B.Sc.) from East West University, specializing in machine learning, artificial intelligence, computer vision, and medical AI.",
-    "My academic research includes volumetric medical imaging—featured in our Springer ICDMIS Best Paper Award-winning 3D-CNN study on glioblastoma prediction—alongside computer vision for crop disease classification and Sustainable and Green Machine Learning.",
-    "With nine listed research publications across IEEE and Springer venues and hands-on software engineering experience building full-stack web systems, I focus on translating rigorous AI research into reliable, real-world software.",
-  ],
-  knowsAbout: [
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Deep Learning",
-    "Computer Vision",
-    "Medical AI",
-    "Sustainable AI",
-    "Green Machine Learning",
-    "Data Science",
-    "Full-Stack Software Engineering",
-  ],
-};
-
 export type Publication = {
   title: string;
   authors: string;
@@ -187,6 +153,40 @@ export const publications: Publication[] = [
     featured: true,
   },
 ];
+
+export const profile = {
+  name: "Md. Sanwarul Islam",
+  alternateName: ["Md Sanwarul Islam", "Sanwar Islam"],
+  headline: "AI/ML Engineer | Researcher | Computer Vision & Sustainable AI",
+  siteUrl,
+  portfolioUrl: links.portfolio,
+  repoUrl: "https://github.com/Sanwar021/Md-Sanwarul-Islam",
+  email: "sanwarislam84193@gmail.com",
+  location: "Dhaka, Bangladesh",
+  education: "B.Sc. in Computer Science and Engineering, East West University",
+  employer: {
+    name: "Fame IT Networks LTD",
+    url: "https://famenetworks.net/",
+  },
+  shortBio:
+    "Md. Sanwarul Islam is an AI/ML Engineer and Computer Science and Engineering graduate (B.Sc.) from East West University specializing in machine learning, computer vision, medical AI, Sustainable and Green Machine Learning, academic research, and full-stack software engineering.",
+  bioParagraphs: [
+    "I am an AI/ML Engineer and Computer Science and Engineering graduate (B.Sc.) from East West University, specializing in machine learning, artificial intelligence, computer vision, and medical AI.",
+    "My academic research includes volumetric medical imaging—featured in our Springer ICDMIS Best Paper Award-winning 3D-CNN study on glioblastoma prediction—alongside computer vision for crop disease classification and Sustainable and Green Machine Learning.",
+    `With ${publications.length} listed research publications across IEEE and Springer venues and hands-on software engineering experience building full-stack web systems, I focus on translating rigorous AI research into reliable, real-world software.`,
+  ],
+  knowsAbout: [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Deep Learning",
+    "Computer Vision",
+    "Medical AI",
+    "Sustainable AI",
+    "Green Machine Learning",
+    "Data Science",
+    "Full-Stack Software Engineering",
+  ],
+};
 
 export type Project = {
   title: string;
