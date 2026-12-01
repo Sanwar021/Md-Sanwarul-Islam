@@ -1,5 +1,6 @@
 :root { --rail-width:84px; --rail-gold:#c6ae76; }
 body { padding-left:var(--rail-width); }
+body > #root { width:calc(100vw - var(--rail-width)); max-width:calc(100vw - var(--rail-width)); }
 #route-veil {
   position:fixed;
   inset:0 0 0 var(--rail-width);

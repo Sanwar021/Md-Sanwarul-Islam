@@ -1537,7 +1537,12 @@ h1, h2 { letter-spacing: 0; }
 /* Mobile-only premium redesign */
 @media (max-width: 720px) {
   body { background: #fbfaf6; }
-  .container { width: min(calc(100% - 28px), var(--container)); }
+  .container,
+  .reference-hero-grid {
+    width: min(calc(100vw - var(--rail-width) - 28px), var(--container));
+    margin-left: 14px;
+    margin-right: 14px;
+  }
   .section { padding-block: 58px; }
   .site-header {
     height: 74px;
