@@ -1,4 +1,10 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/research", "destination": "/research.html" },
+    { "source": "/publications", "destination": "/publications.html" },
+    { "source": "/projects", "destination": "/projects.html" },
+    { "source": "/games", "destination": "/games.html" }
+  ]
 }
