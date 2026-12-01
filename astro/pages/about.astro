@@ -1,0 +1,50 @@
+---
+import Layout from "../Layout.astro";
+import AboutPage from "../../src/pages/AboutPage";
+import { profile, publications, siteUrl, verifiedProfiles } from "../../src/data/portfolio";
+
+const description = `About ${profile.name}: B.Sc. in CSE from East West University, ${publications.length} IEEE & Springer publications, Best Paper Award co-author, and AI/ML engineer.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${siteUrl}/about#profilepage`,
+  url: `${siteUrl}/about`,
+  name: `About ${profile.name}`,
+  description,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${siteUrl}/#person`,
+    name: profile.name,
+    alternateName: profile.alternateName,
+    url: `${siteUrl}/`,
+    mainEntityOfPage: `${siteUrl}/about`,
+    image: `${siteUrl}/graduation-gallery-img_9464.jpg`,
+    jobTitle: profile.headline,
+    description: profile.shortBio,
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "East West University",
+    },
+    worksFor: {
+      "@type": "Organization",
+      name: profile.employer.name,
+      url: profile.employer.url,
+    },
+    sameAs: verifiedProfiles,
+    knowsAbout: profile.knowsAbout,
+  },
+};
+---
+<Layout
+  title={`About ${profile.name} | ${profile.headline}`}
+  description={description}
+  ogType="profile"
+  ogImage="/graduation-gallery-img_9464.jpg"
+  ogImageAlt={`${profile.name} at East West University`}
+  ogImageWidth={1350}
+  ogImageHeight={1800}
+  jsonLd={jsonLd}
+>
+  <AboutPage client:load />
+</Layout>

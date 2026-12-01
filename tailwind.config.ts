@@ -3,6 +3,7 @@ import type { Config } from "tailwindcss";
 export default {
   content: [
     "./index.html",
+    "./astro/**/*.{astro,html,js,jsx,ts,tsx}",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {

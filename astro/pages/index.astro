@@ -1,0 +1,46 @@
+---
+import Layout from "../Layout.astro";
+import HomePage from "../../src/pages/HomePage";
+import { profile, siteUrl, verifiedProfiles } from "../../src/data/portfolio";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: profile.name,
+      description: profile.shortBio,
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: profile.name,
+      alternateName: profile.alternateName,
+      url: `${siteUrl}/`,
+      mainEntityOfPage: `${siteUrl}/about`,
+      image: `${siteUrl}/Rectangle3.png`,
+      jobTitle: profile.headline,
+      description: profile.shortBio,
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "East West University",
+      },
+      sameAs: verifiedProfiles,
+      knowsAbout: profile.knowsAbout,
+    },
+  ],
+};
+const metaDescription = `${profile.name} — AI/ML Engineer & Researcher from East West University working in machine learning, computer vision, medical AI, and Sustainable AI.`;
+---
+<Layout
+  title={`${profile.name} — ${profile.headline}`}
+  description={metaDescription}
+  ogImage="/sanwar-logo.png"
+  ogImageAlt={`${profile.name} monogram logo`}
+  jsonLd={jsonLd}
+>
+  <HomePage client:load />
+</Layout>

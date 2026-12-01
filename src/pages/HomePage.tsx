@@ -1,19 +1,19 @@
 import { ArrowRight, ArrowUpRight, Award, BrainCircuit, Database, Microscope } from "lucide-react";
-import { Link } from "react-router-dom";
-import { links, projects, publications } from "../data/portfolio";
+import { Link } from "../components/PortfolioLink";
+import { links, profile, projects, publications } from "../data/portfolio";
 
 const researchAreas = [
   { title: "Medical AI", text: "Deep-learning systems for medical imaging, clinical workflows, and explainable decision support.", image: "/research-medical-ai.jpg" },
   { title: "Computer Vision", text: "CNN and transfer-learning approaches for healthcare and precision agriculture.", image: "/research-computer-vision.jpg" },
-  { title: "Data Science", text: "Evidence-led modelling, comparative evaluation, and reproducible analytics.", image: "/research-data-science.jpg" },
+  { title: "Data Science", text: "Evidence-led modelling, comparative evaluation, and sustainable machine learning.", image: "/research-data-science.jpg" },
 ];
 
 const expertiseItems = [
-  ["Health", "Researcher"],
-  ["10+", "Publications"],
-  ["UI/UX", "Design"],
-  ["AI/ML", "Develop"],
-  ["Event", "Planner"],
+  ["Medical AI", "Researcher"],
+  [String(publications.length), "Publications"],
+  ["Computer", "Vision"],
+  ["AI/ML", "Engineer"],
+  ["Green ML", "Sustainable AI"],
 ];
 
 export default function HomePage() {
@@ -22,11 +22,11 @@ export default function HomePage() {
       <section className="reference-home-hero">
         <div className="home-hero-atmosphere" aria-hidden="true" />
         <div className="reference-hero-grid">
-          <img className="reference-portrait" src="/Rectangle3.png" alt="Md Sanwarul Islam" loading="eager" decoding="async" />
+          <img className="reference-portrait" src="/Rectangle3.png" alt={profile.name} loading="eager" decoding="async" />
           <div className="reference-hero-copy">
-            <h1>Md Sanwarul Islam</h1>
-            <p className="reference-role">Data Scientist, Researcher, Developer<br />&amp; Event Planner</p>
-            <div className="reference-bio"><p>Dynamic researcher and programmer with expertise in deep learning, data analysis, and AI development. An award-winning contributor passionate about solving real-world problems with artificial intelligence.</p><p>I&rsquo;m a Computer Science and Engineering graduate from East West University. My work includes an award-winning medical image analysis project using 3D CNNs.</p><p>Since 2022, I&rsquo;ve developed AI solutions for healthcare and agriculture, published research papers, and organized technology events connecting students with industry professionals.</p></div>
+            <h1>{profile.name}</h1>
+            <p className="reference-role">{profile.headline}</p>
+            <div className="reference-bio">{profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             <div className="reference-socials"><a href={links.scholar} target="_blank" rel="noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a><a href={links.github} target="_blank" rel="noreferrer"><img src="/Rectangle10.png" alt="" /><span>GitHub</span></a><a href={links.linkedin} target="_blank" rel="noreferrer"><img src="/Rectangle9.png" alt="" /><span>LinkedIn</span></a></div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { ArrowUpRight, BriefcaseBusiness, CodeXml, GraduationCap } from "lucide-react";
-import { Link } from "react-router-dom";
-import { links } from "../data/portfolio";
+import { Link } from "../components/PortfolioLink";
+import { links, profile } from "../data/portfolio";
 
 function ResearchGateIcon() {
   return <svg className="researchgate-icon" viewBox="0 0 24 24" role="img" aria-label="ResearchGate"><path d="M5.2 3.6h6.1c3.6 0 5.8 1.9 5.8 5 0 2.1-1.1 3.8-3.1 4.6l3.8 7.2h-3.7l-3.3-6.6H8.5v6.6H5.2V3.6Zm3.3 2.8V11h2.6c1.8 0 2.7-.8 2.7-2.3 0-1.5-.9-2.3-2.7-2.3H8.5Z" fill="currentColor"/><circle cx="19.2" cy="5" r="2.15" fill="currentColor"/></svg>;
@@ -22,7 +22,7 @@ export default function Footer() {
         <div><h3>Pages</h3><Link to="/">Home</Link><Link to="/research">Research</Link><Link to="/publications">Publications</Link><Link to="/projects">Projects</Link><Link to="/about">About</Link></div>
         <div className="footer-connect"><h3>Connect</h3><div className="footer-socials"><a className="social-github" href={links.github} target="_blank" rel="noreferrer"><span className="social-icon"><CodeXml /></span><b>GitHub</b><ArrowUpRight className="social-arrow" /></a><a className="social-scholar" href={links.scholar} target="_blank" rel="noreferrer"><span className="social-icon"><GraduationCap /></span><b>Scholar</b><ArrowUpRight className="social-arrow" /></a><a className="social-linkedin" href={links.linkedin} target="_blank" rel="noreferrer"><span className="social-icon"><BriefcaseBusiness /></span><b>LinkedIn</b><ArrowUpRight className="social-arrow" /></a><a className="social-researchgate" href={links.researchgate} target="_blank" rel="noreferrer"><span className="social-icon"><ResearchGateIcon /></span><b>ResearchGate</b><ArrowUpRight className="social-arrow" /></a><a className="social-instagram" href={links.instagram} target="_blank" rel="noreferrer"><span className="social-icon"><InstagramIcon /></span><b>Instagram</b><ArrowUpRight className="social-arrow" /></a><a className="social-facebook" href={links.facebook} target="_blank" rel="noreferrer"><span className="social-icon"><FacebookIcon /></span><b>Facebook</b><ArrowUpRight className="social-arrow" /></a></div></div>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} Md Sanwarul Islam</span><a href={links.linkedin} target="_blank" rel="noreferrer">Start a conversation <ArrowUpRight /></a></div>
+      <div className="container footer-bottom"><span>© {new Date().getFullYear()} {profile.name}</span><a href={links.linkedin} target="_blank" rel="noreferrer">Start a conversation <ArrowUpRight /></a></div>
     </footer>
   );
 }

@@ -1,86 +1,95 @@
-<<<<<<< HEAD
-# Md Sanwarul Islam — Portfolio
+# Md. Sanwarul Islam — Portfolio
 
-A React + TypeScript + Vite + Tailwind CSS rebuild of the original Figma
-export (Next.js snippet) for the personal portfolio site.
+**AI/ML Engineer | Researcher | Computer Vision & Sustainable AI**
 
-## Project structure
+Official academic and engineering portfolio of **Md. Sanwarul Islam**, a B.Sc. in Computer Science and Engineering graduate from East West University working in machine learning, computer vision, medical AI, Sustainable and Green Machine Learning, and full-stack software engineering.
 
-```
-portfolio/
-├── index.html
+- **Live Website:** [https://md-sanwarul-islam-one.vercel.app/](https://md-sanwarul-islam-one.vercel.app/)
+- **Repository:** [https://github.com/Sanwar021/Md-Sanwarul-Islam](https://github.com/Sanwar021/Md-Sanwarul-Islam)
+- **Google Scholar:** [Md. Sanwarul Islam](https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en)
+- **LinkedIn:** [sanwarislam17](https://www.linkedin.com/in/sanwarislam17/)
+- **ResearchGate:** [Md-Islam-2707](https://www.researchgate.net/profile/Md-Islam-2707)
+
+---
+
+## Project Overview
+
+This portfolio presents Md. Sanwarul Islam’s academic profile, research areas, IEEE and Springer publications, software engineering projects, and community leadership. Each core route (`/`, `/about`, `/research`, `/publications`, `/projects`) is statically prerendered to semantic HTML via Astro with interactive React islands, per-route canonical and social metadata, Schema.org JSON-LD structured data (`ProfilePage` / `Person`, `WebSite`, `CollectionPage` / `ScholarlyArticle`), `robots.txt`, and `sitemap.xml`.
+
+## Technology Stack
+
+- **Static Site Generation & Routing:** [Astro](https://astro.build/) (`v5`) with `@astrojs/react` and `astro-seo`
+- **UI Components:** React 18 & TypeScript
+- **Styling & Icons:** Custom CSS (`src/index.css`, `src/components/navigation.css`), Tailwind CSS, PostCSS, and `lucide-react`
+- **Data Source of Truth:** `src/data/portfolio.ts` & `src/data/github-projects.json`
+
+## Project Structure
+
+```text
+Main Portfolio/
+├── astro.config.mjs           # Astro site config (site URL, srcDir, React integration)
+├── astro/
+│   ├── Layout.astro           # Shared HTML shell, SEO tags, View Transitions, JSON-LD slot
+│   └── pages/                 # Static prerendered routes
+│       ├── index.astro        # /
+│       ├── about.astro        # /about (with ProfilePage & Person JSON-LD)
+│       ├── research.astro     # /research
+│       ├── publications.astro # /publications (with CollectionPage & ScholarlyArticle JSON-LD)
+│       ├── projects.astro     # /projects
+│       └── games.astro        # /games
+├── public/
+│   ├── robots.txt             # Search engine crawl directives & sitemap reference
+│   ├── sitemap.xml            # Canonical URL sitemap
+│   └── ...                    # Brand marks, portraits, research visuals, project previews
+├── src/
+│   ├── components/            # Navbar, Footer, Chatbot, PageHero, PortfolioLink
+│   ├── data/
+│   │   ├── portfolio.ts       # Single source of truth for profile, links & publications
+│   │   └── github-projects.json
+│   ├── pages/                 # React page views hydrated via Astro
+│   └── index.css              # Design tokens, layout styles, responsive rules
+├── index.html                 # Root HTML metadata fallback
 ├── package.json
-├── tsconfig.json / tsconfig.node.json
-├── vite.config.ts
 ├── tailwind.config.ts
-├── postcss.config.js
-├── public/              ← all Figma-exported images
-├── dist/                ← production build output
-└── src/
-    ├── main.tsx
-    ├── App.tsx
-    ├── index.css
-    ├── pages/
-    │   └── HomePage.tsx
-    └── components/
-        ├── Navbar.tsx
-        ├── Hero.tsx
-        ├── Stats.tsx
-        ├── Publications.tsx
-        ├── DataScienceResearch.tsx
-        ├── UIUXResearch.tsx
-        ├── BestPaperAward.tsx
-        ├── WorkedGroup.tsx
-        ├── FeaturedResearch.tsx
-        └── Footer.tsx
+└── tsconfig.json
 ```
 
-## What changed from the original export
+## Getting Started
 
-- The original was a raw Next.js `layout.tsx` + one giant page component
-  (`Group1`) using `next/font/google`. That's been converted to a Vite +
-  React + TypeScript app.
-- `next/font/google` calls were replaced with a Google Fonts `<link>` in
-  `index.html`, and the same CSS variable names (`--font-inria-serif`, etc.)
-  are now defined in `src/index.css` so all `font-*` Tailwind classes keep
-  working unchanged.
-- `tailwind.config.ts` font family values were fixed to use `var(--font-*)`
-  (the original array values were bare custom-property names, which isn't
-  valid CSS).
-- The one massive page component was split into 10 section components
-  (Navbar, Hero, Stats, Publications, Data Science Research, UI/UX Research,
-  Best Paper Award, Worked Group, Featured Research, Footer) for
-  maintainability — every element, class name, and pixel position was kept
-  identical to the original export.
-- All images were extracted from `figma_images.zip` into `public/`, since
-  every `<img src="/Rectangle*.png">` reference expects them there.
+### Prerequisites
 
-## Getting started
+- Node.js 18+ and npm
 
-Install dependencies:
+### Installation
 
 ```bash
 npm install
 ```
 
-Run the dev server:
+### Development
+
+Start the local Astro development server (default `http://localhost:4321/`):
 
 ```bash
 npm run dev
 ```
 
-Build for production:
+To expose the dev server on `127.0.0.1` and local network interfaces as well:
+
+```bash
+npm run dev -- --host
+```
+
+### Production Build
+
+Typecheck with TypeScript and generate the static production output in `dist/`:
 
 ```bash
 npm run build
 ```
 
-Preview the production build:
+Preview the production build locally:
 
 ```bash
 npm run preview
 ```
-=======
-# Md-Sanwarul-Islam
-Portfolio Desgin
->>>>>>> d11be575572833be44d381aa4f681031815e70f3

@@ -1,0 +1,343 @@
+[
+  {
+    "title": "Virtual IoT Device Simulator",
+    "description": "Simulate connected devices and monitor their telemetry.",
+    "categories": [
+      "AI & Research"
+    ],
+    "stack": [
+      "Python"
+    ],
+    "github": "https://github.com/Sanwar021/-A-Software-Defined-IoT-Device-Emulation-Platform-for-Real-Time-Monitoring-Control-and-Analytics.",
+    "slug": "a-software-defined-iot-device-emulation-platform-for-real-time-monitoring-control-and-analytics"
+  },
+  {
+    "title": "Ocean World",
+    "description": "Explore an interactive underwater world in 3D.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "HTML"
+    ],
+    "github": "https://github.com/Sanwar021/3D-Test-Visulization",
+    "liveUrl": "https://3-d-test-visulization.vercel.app",
+    "slug": "3d-test-visulization"
+  },
+  {
+    "title": "Jujube Classification",
+    "description": "A Python experiment with a MobileNetV2 jujube model.",
+    "categories": [
+      "AI & Research"
+    ],
+    "stack": [
+      "Python"
+    ],
+    "github": "https://github.com/Sanwar021/400B",
+    "slug": "400b"
+  },
+  {
+    "title": "SupportPilot",
+    "description": "A customer-support chatbot with a dental clinic demo workspace.",
+    "categories": [
+      "AI & Research"
+    ],
+    "stack": [
+      "Python"
+    ],
+    "github": "https://github.com/Sanwar021/AI-chatbot-for-customer-support",
+    "slug": "ai-chatbot-for-customer-support"
+  },
+  {
+    "title": "AI Office",
+    "description": "A three-dimensional virtual workspace powered by AI.",
+    "categories": [
+      "AI & Research"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/AI-OFFICE-FULL-SYSTEM",
+    "slug": "ai-office-full-system"
+  },
+  {
+    "title": "Atelier Motor Collection",
+    "description": "A digital showroom for the Atelier motor collection.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/Atelier-Desgin-Car",
+    "slug": "atelier-desgin-car"
+  },
+  {
+    "title": "Bank Investigation",
+    "description": "A banking portal and workspace for investigating fraud.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "Go"
+    ],
+    "github": "https://github.com/Sanwar021/Bank-Fraud-Full-System",
+    "slug": "bank-fraud-full-system"
+  },
+  {
+    "title": "Cineva",
+    "description": "Explore movies and music in one interface.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "Go"
+    ],
+    "github": "https://github.com/Sanwar021/Cineva",
+    "slug": "cineva"
+  },
+  {
+    "title": "Mr.Raw420 Coffee",
+    "description": "A specialty coffee and franchise website.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "HTML"
+    ],
+    "github": "https://github.com/Sanwar021/Coffe-Mr.Raw420",
+    "slug": "coffe-mr.raw420"
+  },
+  {
+    "title": "MindMate · Web Edition",
+    "description": "The deployed edition of the MindMate application.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "JavaScript"
+    ],
+    "github": "https://github.com/Sanwar021/Deploy-mindmate",
+    "liveUrl": "https://deploy-mindmate-software.vercel.app",
+    "slug": "deploy-mindmate"
+  },
+  {
+    "title": "Fame IT Networks",
+    "description": "The multi-page website for Fame IT Networks.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/FameITNetworks",
+    "slug": "fameitnetworks"
+  },
+  {
+    "title": "FIN Mobile Banking",
+    "description": "A mobile banking interface for FIN.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "HTML"
+    ],
+    "github": "https://github.com/Sanwar021/FIN-Mobile-banking",
+    "slug": "fin-mobile-banking"
+  },
+  {
+    "title": "FinTrack",
+    "description": "Track monthly spending and personal finances.",
+    "categories": [
+      "Business Tools"
+    ],
+    "stack": [
+      "HTML"
+    ],
+    "github": "https://github.com/Sanwar021/FIN-Tracker",
+    "slug": "fin-tracker"
+  },
+  {
+    "title": "Suite Ledger",
+    "description": "An invoicing workspace for hotel operations.",
+    "categories": [
+      "Business Tools"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/Hotel-invoice-system",
+    "slug": "hotel-invoice-system"
+  },
+  {
+    "title": "HotelOS",
+    "description": "A property management portal for hotel staff.",
+    "categories": [
+      "Business Tools"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/Hotel-PMS-Portal",
+    "slug": "hotel-pms-portal"
+  },
+  {
+    "title": "Bombastic IELTS",
+    "description": "A platform for IELTS practice and preparation.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "JavaScript"
+    ],
+    "github": "https://github.com/Sanwar021/IELTS-Softwere",
+    "liveUrl": "https://ielts-softwere.vercel.app",
+    "slug": "ielts-softwere"
+  },
+  {
+    "title": "LitchiHybridNet",
+    "description": "A hybrid learning model and research dashboard for litchi leaf analysis.",
+    "categories": [
+      "AI & Research"
+    ],
+    "stack": [
+      "HTML"
+    ],
+    "github": "https://github.com/Sanwar021/LitchiHybridNet-",
+    "slug": "litchihybridnet"
+  },
+  {
+    "title": "Academic Portfolio",
+    "description": "My portfolio of research, publications, and engineering projects.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "CSS"
+    ],
+    "github": "https://github.com/Sanwar021/Md-Sanwarul-Islam",
+    "liveUrl": "https://md-sanwarul-islam-one.vercel.app/",
+    "slug": "md-sanwarul-islam"
+  },
+  {
+    "title": "MindMate · Research Edition",
+    "description": "The MindMate application and its pilot research results.",
+    "categories": [
+      "AI & Research"
+    ],
+    "stack": [
+      "Python"
+    ],
+    "github": "https://github.com/Sanwar021/MindMate",
+    "slug": "mindmate"
+  },
+  {
+    "title": "Ocean International",
+    "description": "Ocean International’s company and product catalog.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "JavaScript"
+    ],
+    "github": "https://github.com/Sanwar021/Ocean-International-Website",
+    "slug": "ocean-international-website"
+  },
+  {
+    "title": "Research & Engineering Portfolio",
+    "description": "An alternative presentation of my research and engineering work.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "CSS"
+    ],
+    "github": "https://github.com/Sanwar021/SocialMedia-portfolio",
+    "slug": "socialmedia-portfolio"
+  },
+  {
+    "title": "Spice ’N’ Rice",
+    "description": "A restaurant website with a separate administration interface.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/Spice-n-Rice",
+    "slug": "spice-n-rice"
+  },
+  {
+    "title": "NovaMart POS",
+    "description": "A retail management and point-of-sale application.",
+    "categories": [
+      "Business Tools"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/Supershop-POS",
+    "slug": "supershop-pos"
+  },
+  {
+    "title": "Office Tea Counter",
+    "description": "An office dashboard for recording and tracking tea entries.",
+    "categories": [
+      "Business Tools"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/Tea-Tracker",
+    "liveUrl": "https://tea-tracker-iota.vercel.app",
+    "slug": "tea-tracker"
+  },
+  {
+    "title": "Worklist",
+    "description": "A shared workspace for team tasks.",
+    "categories": [
+      "Business Tools"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/Sanwar021/Team-Task-Tracker",
+    "slug": "team-task-tracker"
+  },
+  {
+    "title": "Uposhom",
+    "description": "A healthcare website interface.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "HTML"
+    ],
+    "github": "https://github.com/Sanwar021/Uposhom-",
+    "slug": "uposhom"
+  },
+  {
+    "title": "PMS USA",
+    "slug": "pms-usa",
+    "description": "A hotel property management system.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/famenetworks-developer/PMS-USA"
+  },
+  {
+    "title": "Americas Best Value Inn Lafayette",
+    "slug": "americas-best-value-inn-lafayette",
+    "description": "A website for the Lafayette hotel.",
+    "categories": [
+      "Web Development"
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "github": "https://github.com/famenetworks-developer/Americas-Best-Value-Inn-Lafayette"
+  }
+]

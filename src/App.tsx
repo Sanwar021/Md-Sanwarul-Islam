@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
+import GamesPage from "./pages/GamesPage";
 import AboutPage from "./pages/AboutPage";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
@@ -12,6 +13,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
+          <Route path="games" element={<GamesPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="research" element={<ResearchPage />} />
           <Route path="publications" element={<PublicationsPage />} />

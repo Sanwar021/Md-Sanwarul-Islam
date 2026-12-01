@@ -1,0 +1,89 @@
+---
+import { SEO } from "astro-seo";
+import { ClientRouter } from "astro:transitions";
+import Navbar from "../src/components/Navbar";
+import Footer from "../src/components/Footer";
+import { profile } from "../src/data/portfolio";
+import "../src/index.css";
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogType = "website",
+  ogImage = "/sanwar-logo.png",
+  ogImageAlt = `${profile.name} monogram logo`,
+  ogImageWidth = 1254,
+  ogImageHeight = 1254,
+  jsonLd,
+} = Astro.props;
+
+const pathname = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const canonical = new URL(pathname, Astro.site).href;
+const imageUrl = new URL(ogImage, Astro.site).href;
+---
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content={profile.name} />
+  <meta name="theme-color" content="#0b3032" />
+  <link rel="icon" href="/sanwar-mark-256.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/sanwar-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif&family=Jacquard+24&family=Libre+Baskerville&family=Caudex:wght@400;700&family=Maname&family=Roboto+Mono&family=Marhey:wght@400;700&family=Kaisei+HarunoUmi:wght@700&display=swap" />
+  <SEO
+    {title}
+    {description}
+    {canonical}
+    openGraph={{
+      basic: { title, type: ogType, url: canonical, image: imageUrl },
+      optional: { description, siteName: profile.name, locale: "en_US" },
+      image: { url: imageUrl, alt: ogImageAlt, width: ogImageWidth, height: ogImageHeight },
+    }}
+    twitter={{
+      card: "summary",
+      title,
+      description,
+      image: imageUrl,
+      imageAlt: ogImageAlt,
+    }}
+  />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <ClientRouter />
+</head><body><div id="root">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <Navbar client:load pathname={pathname} />
+  <div id="route-veil" aria-hidden="true" transition:persist><div class="loading-signature"><img src="/sanwar-mark-256.png" width="82" height="82" alt="" /><span></span></div></div>
+  <main id="main-content"><slot /></main>
+  <Footer />
+</div>
+<script>
+  import type { TransitionBeforePreparationEvent } from "astro:transitions/client";
+  document.addEventListener("astro:before-preparation", (event) => {
+    const navigation = event as TransitionBeforePreparationEvent;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const veil = document.getElementById("route-veil");
+    const loader = navigation.loader;
+    navigation.loader = async () => {
+      veil?.classList.add("visible");
+      try {
+        await Promise.all([loader(), new Promise(resolve => setTimeout(resolve, 620))]);
+      } finally {
+        veil?.classList.remove("visible");
+      }
+    };
+  });
+</script>
+</body></html>

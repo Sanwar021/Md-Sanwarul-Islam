@@ -1,0 +1,49 @@
+---
+import Layout from "../Layout.astro";
+import PublicationsPage from "../../src/pages/PublicationsPage";
+import { profile, publications, siteUrl } from "../../src/data/portfolio";
+
+const description = `All ${publications.length} listed IEEE & Springer research publications by ${profile.name}, including DOIs, co-authors, and the ICDMIS Best Paper Award.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${siteUrl}/publications#collection`,
+  url: `${siteUrl}/publications`,
+  name: `Publications | ${profile.name}`,
+  description,
+  about: { "@id": `${siteUrl}/#person` },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: publications.length,
+    itemListElement: publications.map((pub, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "ScholarlyArticle",
+        headline: pub.title,
+        name: pub.title,
+        datePublished: pub.year,
+        about: pub.area,
+        author: pub.authors
+          .split(/,\s*/)
+          .filter((name) => name && name.toLowerCase() !== "et al.")
+          .map((name) => ({ "@type": "Person", name })),
+        publisher: {
+          "@type": "Organization",
+          name: pub.publisher,
+        },
+        ...(pub.url ? { url: pub.url } : {}),
+        ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}`, identifier: pub.doi } : {}),
+      },
+    })),
+  },
+};
+---
+<Layout
+  title={`Publications (${publications.length}) — IEEE & Springer Research | ${profile.name}`}
+  description={description}
+  jsonLd={jsonLd}
+>
+  <PublicationsPage client:load />
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Layout from "../Layout.astro";
+import ProjectsPage from "../../src/pages/ProjectsPage";
+import { profile, projects } from "../../src/data/portfolio";
+---
+<Layout
+  title={`Projects (${projects.length}) — AI, ML & Software Engineering | ${profile.name}`}
+  description={`Explore ${projects.length} applied AI, machine learning, healthcare, and full-stack software engineering projects by ${profile.name}.`}
+>
+  <ProjectsPage client:load />
+</Layout>

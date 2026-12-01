@@ -19,11 +19,11 @@ import {
   Users,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/PortfolioLink";
 import Chatbot from "../components/Chatbot";
-import { links } from "../data/portfolio";
+import { links, profile, projects, publications } from "../data/portfolio";
 
-const email = "sanwarislam84193@gmail.com";
+const email = profile.email;
 
 const milestones = [
   {
@@ -75,9 +75,9 @@ const milestones = [
 ];
 
 const researchInterests = [
-  { icon: BrainCircuit, title: "Artificial Intelligence", text: "Responsible intelligent systems that translate research into practical tools." },
+  { icon: BrainCircuit, title: "Sustainable & Green ML", text: "Energy-aware machine learning, efficient inference, and responsible AI systems." },
   { icon: Database, title: "Data Science", text: "Data preparation, statistical analysis, visualization, and evidence-led forecasting." },
-  { icon: Microscope, title: "Medical AI", text: "Medical-image analysis and assistive workflows for accessible healthcare." },
+  { icon: Microscope, title: "Medical AI", text: "Volumetric medical-image analysis and assistive workflows for accessible healthcare." },
   { icon: ScanSearch, title: "Computer Vision", text: "CNN and transfer-learning systems for visual classification and interpretation." },
   { icon: Sprout, title: "AI for Agriculture", text: "Early crop-disease detection and data-driven support for precision agriculture." },
 ];
@@ -98,9 +98,9 @@ const skillGroups = [
 ];
 
 const highlights = [
-  { value: "11", label: "Research projects", detail: "Across healthcare, agriculture, education, and forecasting." },
+  { value: String(projects.length), label: "Portfolio projects", detail: "Across AI research, healthcare platforms, and applied full-stack software." },
   { value: "01", label: "Best Paper Award", detail: "Springer ICDMIS 2024 recognition for medical-AI research." },
-  { value: "IEEE", label: "Published researcher", detail: "Research contributions presented through recognized academic venues." },
+  { value: String(publications.length), label: "Listed publications", detail: "Peer-reviewed works indexed across IEEE and Springer proceedings." },
   { value: "3+", label: "Years of research", detail: "Building AI and machine-learning solutions since 2022." },
 ];
 
@@ -289,16 +289,14 @@ export default function AboutPage() {
       <section className="about-profile-hero">
         <div className="container about-profile-grid">
           <div className="about-profile-visual reveal delay-1">
-            <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt="Md Sanwarul Islam" loading="eager" decoding="async" /></div>
+            <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt={profile.name} loading="eager" decoding="async" /></div>
           </div>
           <div className="about-profile-copy reveal">
-            <span className="eyebrow light">Researcher · Developer · Data professional</span>
-            <h1>Md Sanwarul Islam</h1>
-            <p className="about-hero-role">Data Scientist, Researcher, Developer<br />&amp; Event Planner</p>
+            <span className="eyebrow light">B.Sc. in CSE · East West University</span>
+            <h1>{profile.name}</h1>
+            <p className="about-hero-role">{profile.headline}</p>
             <div className="about-hero-bio">
-              <p>Dynamic researcher and programmer with expertise in deep learning, data analysis, and AI development. An award-winning contributor passionate about solving real-world problems with artificial intelligence.</p>
-              <p>I&rsquo;m a Computer Science and Engineering graduate from East West University. My work includes an award-winning medical image analysis project using 3D CNNs.</p>
-              <p>Since 2022, I&rsquo;ve developed AI solutions for healthcare and agriculture, published research papers, and organized technology events connecting students with industry professionals.</p>
+              {profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
             <div className="about-hero-socials">
               <a href={links.scholar} target="_blank" rel="noreferrer"><img src="/Rectangle8.png" alt="" /><span>Scholar</span></a>
@@ -311,10 +309,10 @@ export default function AboutPage() {
 
       <section className="about-metrics" aria-label="Professional highlights">
         <div className="container about-metrics-grid">
-          <div><strong>11</strong><span>Research projects</span></div>
+          <div><strong>{projects.length}</strong><span>Portfolio projects</span></div>
           <div><strong>1</strong><span>Best paper award</span></div>
           <div><strong>3+</strong><span>Years in AI research</span></div>
-          <div><strong>9</strong><span>Listed publications</span></div>
+          <div><strong>{publications.length}</strong><span>Listed publications</span></div>
         </div>
       </section>
 
@@ -336,9 +334,9 @@ export default function AboutPage() {
         <div className="container about-story-grid">
           <div className="about-section-intro"><span className="eyebrow">Who I am</span><h2>Research thinking. Product mindset.</h2></div>
           <div className="about-story-copy">
-            <p className="about-story-lead">I am a Computer Science and Engineering graduate from East West University with a deep interest in machine learning, medical AI, computer vision, and full-stack product development.</p>
-            <p>My work began with research questions: how can intelligent models identify disease earlier, interpret complex images, or reveal useful patterns in data? That curiosity grew into award-winning academic work and practical engineering experience.</p>
-            <p>Today, I bring those two perspectives together. I value careful experimentation, honest evaluation, clean implementation, and accessible user experiences. My long-term goal is to contribute to responsible AI research and build systems that create measurable social value.</p>
+            <p className="about-story-lead">I hold a B.Sc. in Computer Science and Engineering from East West University, working across machine learning, artificial intelligence, computer vision, medical AI, and Sustainable and Green Machine Learning.</p>
+            <p>My academic work began with practical research questions: how can intelligent models identify disease earlier, interpret volumetric and agricultural imagery, and train with lower energy overhead? Those questions grew into {publications.length} listed IEEE and Springer publications, including our ICDMIS Best Paper Award-winning 3D-CNN glioblastoma research.</p>
+            <p>Alongside research, I have practical full-stack software engineering experience delivering web platforms and data products. I value careful experimentation, honest evaluation, clean implementation, and accessible user experiences.</p>
             <div className="about-values">
               <div><strong>01</strong><span><b>Evidence first</b> Decisions grounded in reproducible analysis.</span></div>
               <div><strong>02</strong><span><b>Human impact</b> Technology designed around real needs.</span></div>

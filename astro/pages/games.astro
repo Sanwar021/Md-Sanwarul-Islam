@@ -1,0 +1,11 @@
+---
+import Layout from "../Layout.astro";
+import GamesPage from "../../src/pages/GamesPage";
+import { profile } from "../../src/data/portfolio";
+---
+<Layout
+  title={`Games — Tic-Tac-Toe | ${profile.name}`}
+  description={`Play a local two-player tic-tac-toe game in ${profile.name}'s portfolio.`}
+>
+  <GamesPage client:load />
+</Layout>

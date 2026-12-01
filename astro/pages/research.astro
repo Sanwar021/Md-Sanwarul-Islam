@@ -1,0 +1,11 @@
+---
+import Layout from "../Layout.astro";
+import ResearchPage from "../../src/pages/ResearchPage";
+import { profile, publications } from "../../src/data/portfolio";
+---
+<Layout
+  title={`Research — Medical AI, Computer Vision & Sustainable ML | ${profile.name}`}
+  description={`Research by ${profile.name} across medical AI, computer vision, predictive data science, and Sustainable and Green Machine Learning (${publications.length} publications).`}
+>
+  <ResearchPage client:load />
+</Layout>
