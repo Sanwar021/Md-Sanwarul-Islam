@@ -1,6 +1,6 @@
 import catalog from "./github-projects.json";
 
-export const siteUrl = "https://md-sanwarul-islam-one.vercel.app";
+export const siteUrl = "https://md-sanwarul-islam.vercel.app";
 
 export const links = {
   scholar: "https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en",

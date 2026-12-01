@@ -4,7 +4,7 @@
 
 Official academic and engineering portfolio of **Md. Sanwarul Islam**, a B.Sc. in Computer Science and Engineering graduate from East West University working in machine learning, computer vision, medical AI, Sustainable and Green Machine Learning, and full-stack software engineering.
 
-- **Live Website:** [https://md-sanwarul-islam-one.vercel.app/](https://md-sanwarul-islam-one.vercel.app/)
+- **Live Website:** [https://md-sanwarul-islam.vercel.app/](https://md-sanwarul-islam.vercel.app/)
 - **Repository:** [https://github.com/Sanwar021/Md-Sanwarul-Islam](https://github.com/Sanwar021/Md-Sanwarul-Islam)
 - **Google Scholar:** [Md. Sanwarul Islam](https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en)
 - **LinkedIn:** [sanwarislam17](https://www.linkedin.com/in/sanwarislam17/)
