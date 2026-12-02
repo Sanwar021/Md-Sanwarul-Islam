@@ -83,7 +83,7 @@ export default function FindMeOnline({ tone = "white", showDirectEmail = false }
               className={`find-me-card social-${item.id}`}
               href={item.url}
               target={item.isExternal ? "_blank" : undefined}
-              rel={item.isExternal ? "noopener noreferrer" : undefined}
+              rel={item.isExternal ? "me noopener noreferrer" : "me"}
               aria-label={item.ariaLabel}
             >
               <div className="find-me-card-top">
