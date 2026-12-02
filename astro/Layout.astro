@@ -4,7 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import Navbar from "../src/components/Navbar";
 import Footer from "../src/components/Footer";
 import LoadingSignature from "../src/components/LoadingSignature";
-import { profile } from "../src/data/portfolio";
+import { officialProfiles, profile } from "../src/data/portfolio";
 import "../src/index.css";
 
 interface Props {
@@ -44,6 +44,7 @@ const imageUrl = new URL(ogImage, Astro.site).href;
   <meta name="theme-color" content="#0b3032" />
   <link rel="icon" href="/sanwar-mark-256.png" type="image/png" />
   <link rel="apple-touch-icon" href="/sanwar-logo.png" />
+  {officialProfiles.map((item) => <link rel="me" href={item.url} />)}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif&family=Jacquard+24&family=Libre+Baskerville&family=Caudex:wght@400;700&family=Maname&family=Roboto+Mono&family=Marhey:wght@400;700&family=Kaisei+HarunoUmi:wght@700&display=swap" />

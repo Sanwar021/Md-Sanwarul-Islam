@@ -305,7 +305,7 @@ export default function AboutPage() {
       <section className="about-profile-hero">
         <div className="container about-profile-grid">
           <div className="about-profile-visual reveal delay-1">
-            <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt={profile.name} sizes="(max-width: 820px) 88vw, (max-width: 1120px) 360px, 440px" loading="eager" decoding="async" /></div>
+            <div className="about-profile-frame"><img src="/graduation-gallery-img_9464.jpg" alt="Md. Sanwarul Islam at East West University — Software Engineer, AI/ML Engineer and Researcher" width="1350" height="1800" sizes="(max-width: 820px) 88vw, (max-width: 1120px) 360px, 440px" loading="eager" decoding="async" /></div>
           </div>
           <div className="about-profile-copy reveal">
             <span className="eyebrow light">Software Engineer · AI/ML Engineer · Researcher · East West University</span>

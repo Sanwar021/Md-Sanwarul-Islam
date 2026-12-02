@@ -1,7 +1,7 @@
 ---
 import Layout from "../Layout.astro";
 import HomePage from "../../src/pages/HomePage";
-import { personId, personJsonLd, profile, siteUrl } from "../../src/data/portfolio";
+import { personId, personJsonLd, primaryPortraitPath, profile, siteUrl } from "../../src/data/portfolio";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -14,6 +14,7 @@ const jsonLd = {
       alternateName: "Sanwar Islam",
       description: profile.shortBio,
       publisher: { "@id": personId },
+      image: { "@id": `${siteUrl}/#primary-portrait` },
     },
     personJsonLd,
   ],
@@ -25,8 +26,10 @@ const metaDescription =
 <Layout
   title={pageTitle}
   description={metaDescription}
-  ogImage="/sanwar-logo.png"
-  ogImageAlt={`${profile.name} monogram logo`}
+  ogImage={primaryPortraitPath}
+  ogImageAlt={`${profile.name} — Software Engineer, AI/ML Engineer and Researcher in Bangladesh`}
+  ogImageWidth={603}
+  ogImageHeight={707}
   jsonLd={jsonLd}
 >
   <HomePage client:load />

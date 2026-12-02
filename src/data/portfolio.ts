@@ -1,6 +1,8 @@
 import catalog from "./github-projects.json";
 
 export const siteUrl = "https://md-sanwarul-islam.vercel.app";
+export const primaryPortraitPath = "/md-sanwarul-islam-software-engineer-portrait.png";
+export const primaryPortraitUrl = `${siteUrl}${primaryPortraitPath}`;
 
 export const links = {
   scholar: "https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en",
@@ -335,7 +337,16 @@ export const personJsonLd = {
   alternateName: profile.alternateName,
   url: `${siteUrl}/`,
   mainEntityOfPage: `${siteUrl}/about`,
-  image: `${siteUrl}/graduation-gallery-img_9464.jpg`,
+  image: {
+    "@type": "ImageObject",
+    "@id": `${siteUrl}/#primary-portrait`,
+    url: primaryPortraitUrl,
+    contentUrl: primaryPortraitUrl,
+    width: 603,
+    height: 707,
+    caption: "Md. Sanwarul Islam — Software Engineer, AI/ML Engineer and Researcher in Bangladesh",
+    representativeOfPage: true,
+  },
   description: profile.shortBio,
   jobTitle: `${profile.schemaJobTitle}.`,
   alumniOf: {

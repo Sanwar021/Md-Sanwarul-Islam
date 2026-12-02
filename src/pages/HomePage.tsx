@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Award, BrainCircuit, CodeXml, Database, Micro
 import FindMeOnline from "../components/FindMeOnline";
 import { Link } from "../components/PortfolioLink";
 import SoftwareEngineeringSection from "../components/SoftwareEngineeringSection";
-import { links, profile, projects, publications } from "../data/portfolio";
+import { links, primaryPortraitPath, profile, projects, publications } from "../data/portfolio";
 
 const researchAreas = [
   { title: "Medical AI", text: "Deep-learning systems for medical imaging, clinical workflows, and explainable decision support.", image: "/research-medical-ai.jpg" },
@@ -26,7 +26,7 @@ export default function HomePage() {
       <section className="reference-home-hero">
         <div className="home-hero-atmosphere" aria-hidden="true" />
         <div className="reference-hero-grid">
-          <img className="reference-portrait" src="/Rectangle3.png" alt={profile.name} sizes="(max-width: 820px) 88vw, (max-width: 1180px) 410px, 440px" loading="eager" decoding="async" />
+          <img className="reference-portrait" src={primaryPortraitPath} alt="Md. Sanwarul Islam, Software Engineer, AI/ML Engineer and Researcher from Bangladesh" width="603" height="707" sizes="(max-width: 820px) 88vw, (max-width: 1180px) 410px, 440px" loading="eager" decoding="async" fetchPriority="high" />
           <div className="reference-hero-copy">
             <h1>{profile.name}</h1>
             <p className="reference-role">{profile.headline}</p>
