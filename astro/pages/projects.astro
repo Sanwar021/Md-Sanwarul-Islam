@@ -6,18 +6,41 @@ import { personId, profile, projects, siteUrl } from "../../src/data/portfolio";
 const description = `Explore ${projects.length} applied AI, machine learning, healthcare, and full-stack software engineering projects by ${profile.name}.`;
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${siteUrl}/projects#collection`,
-  url: `${siteUrl}/projects`,
-  name: `Software Engineering and AI/ML Projects | ${profile.name}`,
-  description,
-  about: { "@id": personId },
-  numberOfItems: projects.length,
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${siteUrl}/projects#collection`,
+      url: `${siteUrl}/projects`,
+      name: `Software Engineering and AI/ML Projects | ${profile.name}`,
+      description,
+      about: { "@id": personId },
+      numberOfItems: projects.length,
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: projects.length,
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": project.liveUrl ? "SoftwareApplication" : "CreativeWork",
+            name: project.title,
+            description: project.description,
+            creator: { "@id": personId },
+            ...(project.image ? { image: `${siteUrl}${project.image}` } : {}),
+            ...(project.liveUrl ? { url: project.liveUrl } : {}),
+            ...(project.github ? { codeRepository: project.github } : {}),
+          },
+        })),
+      },
+    },
+  ],
 };
 ---
 <Layout
   title={`Projects (${projects.length}) — AI, ML & Software Engineering | ${profile.name}`}
   description={description}
+  keywords={["AI projects", "software engineering projects", "machine learning projects", "healthcare software", "Md. Sanwarul Islam"]}
+
   jsonLd={jsonLd}
 >
   <ProjectsPage client:load />

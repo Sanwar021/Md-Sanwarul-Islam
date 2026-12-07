@@ -1,4 +1,4 @@
-import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Check, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const whatsappNumber = "8801537662683";
@@ -43,16 +43,16 @@ export default function Chatbot() {
         aria-controls="chatbot-dialog"
         aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
       >
-        {isOpen ? <X aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}
-        <span>Chat</span>
+        <span className="chatbot-toggle-icon">{isOpen ? <X aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}</span>
+        <span>{isOpen ? "Close" : "Chat with me"}</span>
       </button>
 
-      <div id="chatbot-dialog" className="chatbot-panel" hidden={!isOpen} aria-hidden={!isOpen}>
+      <div id="chatbot-dialog" className="chatbot-panel" role="dialog" aria-modal="false" aria-labelledby="chatbot-title" hidden={!isOpen} aria-hidden={!isOpen}>
         <div className="chatbot-header">
-          <span><Sparkles aria-hidden="true" /></span>
+          <span className="chatbot-avatar"><Sparkles aria-hidden="true" /><i aria-hidden="true" /></span>
           <div>
-            <strong>Service Center bot</strong>
-            <small>Premium WhatsApp connect</small>
+            <strong id="chatbot-title">Let’s talk</strong>
+            <small><b aria-hidden="true" /> Usually replies quickly</small>
           </div>
           <button
             className="chatbot-close"
@@ -65,8 +65,12 @@ export default function Chatbot() {
         </div>
 
         <div className="chatbot-body">
-          <div className="chatbot-message bot">
-            Hello, I can help you start a focused conversation with Sanwar about research, AI, development, or professional opportunities.
+          <div className="chatbot-intro">
+            <span className="chatbot-intro-label"><Sparkles aria-hidden="true" /> Sanwar’s assistant</span>
+            <div className="chatbot-message bot">
+              Hi there! What would you like to talk about?
+            </div>
+            <p>Choose a topic below or write a message. I’ll open WhatsApp with everything ready to send.</p>
           </div>
 
           <div className="chatbot-suggestions" aria-label="Suggested messages">
@@ -77,21 +81,21 @@ export default function Chatbot() {
                 key={message}
                 onClick={() => { setSelectedMessage(message); setCustomMessage(""); }}
               >
-                {message}
+                <><span>{message.replace(/^Hi Sanwar, /, "")}</span><Check aria-hidden="true" /></>
               </button>
             ))}
           </div>
 
           <label className="chatbot-compose">
-            <span>Write your message</span>
-            <textarea value={customMessage} onChange={(event) => setCustomMessage(event.target.value)} placeholder="Type your message here..." rows={3} />
+            <span>Or write your own message</span>
+            <textarea value={customMessage} onChange={(event) => setCustomMessage(event.target.value)} placeholder="Tell me what’s on your mind..." rows={3} maxLength={500} />
           </label>
 
-          <div className="chatbot-message user">{outgoingMessage}</div>
+          <div className="chatbot-preview" aria-live="polite"><span>Message preview</span><div className="chatbot-message user">{outgoingMessage}</div></div>
         </div>
 
         <a className="chatbot-send" href={whatsappUrl} target="_blank" rel="noreferrer">
-          Continue on WhatsApp <Send aria-hidden="true" />
+          <span><b>Continue on WhatsApp</b><small>Your message will be pre-filled</small></span><Send aria-hidden="true" />
         </a>
       </div>
     </aside>

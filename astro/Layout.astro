@@ -15,6 +15,7 @@ interface Props {
   ogImageAlt?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
+  keywords?: string[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -26,6 +27,7 @@ const {
   ogImageAlt = `${profile.name} monogram logo`,
   ogImageWidth = 1254,
   ogImageHeight = 1254,
+  keywords = [],
   jsonLd,
 } = Astro.props;
 
@@ -33,6 +35,17 @@ const normalizedPath = Astro.url.pathname.replace(/\/+$/, "").replace(/\.html$/,
 const pathname = normalizedPath === "" ? "/" : normalizedPath;
 const canonical = new URL(pathname, Astro.site).href;
 const imageUrl = new URL(ogImage, Astro.site).href;
+const breadcrumbItems = pathname === "/"
+  ? [{ name: "Home", url: `${Astro.site}/` }]
+  : [{ name: "Home", url: `${Astro.site}/` }, { name: title.split(" |")[0], url: canonical }];
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${canonical}#breadcrumb`,
+  itemListElement: breadcrumbItems.map((item, index) => ({
+    "@type": "ListItem", position: index + 1, name: item.name, item: item.url,
+  })),
+};
 ---
 <!doctype html>
 <html lang="en"><head>
@@ -41,6 +54,8 @@ const imageUrl = new URL(ogImage, Astro.site).href;
   <meta name="author" content={profile.name} />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="google-site-verification" content="UOQv7oKnxq6hyisHSucosGgU1AEJY38bYHJJZZpr1eg" />
+  <meta name="msvalidate.01" content="BE524E0B21A7046B62CB96AB9E32CCFB" />
+  {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
   <meta name="theme-color" content="#0b3032" />
   <link rel="icon" href="/sanwar-mark-256.png" type="image/png" />
   <link rel="apple-touch-icon" href="/sanwar-logo.png" />
@@ -66,6 +81,7 @@ const imageUrl = new URL(ogImage, Astro.site).href;
     }}
   />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <ClientRouter />
 </head><body><div id="root">
   <a class="skip-link" href="#main-content">Skip to content</a>

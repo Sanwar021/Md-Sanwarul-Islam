@@ -1,0 +1,25 @@
+# Md. Sanwarul Islam
+
+Md. Sanwarul Islam (also known as Sanwar Islam, Sanwarul Islam, and Md Sanwarul Islam) is a Bangladesh-based Software Engineer, AI/ML Engineer, and researcher. He holds a BSc in Computer Science and Engineering from East West University.
+
+## Work and research
+
+His professional work includes full-stack web, healthcare, and business software. He is a Software Engineer at Fame IT Networks LTD. His research interests include artificial intelligence, machine learning, deep learning, computer vision, medical AI, green machine learning, and sustainable computing.
+
+## Publications
+
+The portfolio lists peer-reviewed Springer and IEEE work covering medical AI, computer vision, machine learning, predictive data science, and sustainable computing. It includes “Prediction of Glioblastoma Using 3D-CNN,” associated with the ICDMIS 2024 Best Paper Award announced by East West University.
+
+## Projects
+
+The portfolio includes applied AI and machine-learning experiments, healthcare platforms, data products, and full-stack software projects, including FameX 24/7 and Upasham Plus.
+
+## Official links
+
+- Website: https://md-sanwarul-islam.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/sanwarislam17/
+- GitHub: https://github.com/Sanwar021
+- Google Scholar: https://scholar.google.com/citations?user=eqFfAEMAAAAJ&hl=en
+- ResearchGate: https://www.researchgate.net/profile/Md-Islam-2707
+- Facebook: https://www.facebook.com/sanwar.islam.2024/
+- Instagram: https://www.instagram.com/mr.raw420_/
