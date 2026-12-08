@@ -2453,37 +2453,3 @@ h1, h2 { letter-spacing: 0; }
 }
 
 .award-art img { filter: drop-shadow(0 5px 3px rgba(110,45,34,.12)); transform: rotate(-8deg); }
-
-
-/* Quiet motion system: native scroll timelines add no runtime JavaScript. */
-@keyframes editorialReveal {
-  from { opacity: .72; transform: translate3d(0, 14px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 821px) {
-    .se-role-card, .se-project-card, .image-card, .publication-card,
-    .research-area-grid article, .project-card, .project-preview,
-    .about-journey-item, .about-highlight-grid article, .dataset-feature,
-    .capability-list > div, .find-me-card {
-      animation: editorialReveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 28%;
-    }
-  }
-}
-/* Motion stops after its first entrance; interaction remains intentional. */
-.home-hero-atmosphere,
-.reference-portrait,
-.image-card img,
-.home-page .award-icon,
-.home-page .award-band::before,
-.chatbot-toggle { animation-iteration-count: 1; }
-.expertise-track { animation-duration: 44s; }
-.expertise-strip:hover .expertise-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .expertise-track { animation: none !important; }
-  .home-hero-atmosphere, .reference-portrait, .image-card img,
-  .home-page .award-icon, .home-page .award-band::before,
-  .chatbot-toggle { animation: none !important; }
-}
