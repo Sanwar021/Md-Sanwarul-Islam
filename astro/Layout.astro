@@ -100,7 +100,7 @@ const breadcrumbJsonLd = {
     navigation.loader = async () => {
       veil?.classList.add("visible");
       try {
-        await Promise.all([loader(), new Promise(resolve => setTimeout(resolve, 980))]);
+        await loader();
       } finally {
         veil?.classList.remove("visible");
       }

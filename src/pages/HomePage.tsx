@@ -1,3 +1,4 @@
+import DatasetFeature from "../components/DatasetFeature";
 import { ArrowRight, ArrowUpRight, Award, BrainCircuit, CodeXml, Database, Microscope } from "lucide-react";
 import FindMeOnline from "../components/FindMeOnline";
 import { Link } from "../components/PortfolioLink";
@@ -39,9 +40,11 @@ export default function HomePage() {
 
       <section className="expertise-strip" aria-label="Areas of expertise"><div className="expertise-marquee"><div className="expertise-track">{[...expertiseItems, ...expertiseItems].map(([highlight, label], index) => <div className="expertise-item" key={`${highlight}-${index}`} aria-hidden={index >= expertiseItems.length}><strong>{highlight}</strong><span>{label}</span></div>)}</div></div></section>
 
-      <SoftwareEngineeringSection tone="white" />
+      <SoftwareEngineeringSection tone="white" liveOnly />
 
       <section className="section cream"><div className="container"><div className="section-heading"><div><span className="eyebrow">B · AI &amp; Research</span><h2>Research with real-world purpose</h2></div><Link className="text-link" to="/research">View research <ArrowRight /></Link></div><div className="image-card-grid">{researchAreas.map((area) => <article className="image-card" key={area.title}><div className="image-card-media"><img src={area.image} alt={`${area.title} research visualization`} sizes="(max-width: 720px) 100vw, (max-width: 980px) 50vw, 33vw" loading="lazy" decoding="async" /></div><div className="image-card-body"><h3>{area.title}</h3><p>{area.text}</p></div></article>)}</div></div></section>
+
+      <DatasetFeature />
 
       <section className="section"><div className="container"><div className="section-heading"><div><span className="eyebrow">C · Academic output</span><h2>Featured publications</h2></div><Link className="text-link" to="/publications">All publications <ArrowRight /></Link></div><div className="publication-list">{publications.slice(0, 3).map((publication, index) => <article className="publication-row" key={publication.title}><span className="publication-number">0{index + 1}</span><div><div className="meta"><span>{publication.area}</span><span>{publication.year}</span></div><h3>{publication.title}</h3><p>{publication.venue}</p></div><a href={publication.url ?? links.scholar} target="_blank" rel="noopener noreferrer" aria-label={`View ${publication.title}`}><ArrowRight /></a></article>)}</div></div></section>
 

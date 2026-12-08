@@ -168,6 +168,18 @@ export type Publication = {
   featured?: boolean;
 };
 
+export const researchDataset: Publication = {
+  title: "Jujube Leaf Disease Dataset",
+  authors: "M Saddam Hossain Khan, Md Sanwarul Islam, Ramisa Hossain, Nafisa Hossain Arpa, Yougshree Saha Urmy, Tasfia Tahsin Annita, Md. Mohsin Uddin, Raihan Ul Islam, Anisur Rahman, Mohammad Rifat Ahmmad Rashid",
+  venue: "Mendeley Data ? Version 1 ? Published 3 June 2026",
+  publisher: "Mendeley Data",
+  year: "2026",
+  area: "Research Dataset",
+  abstract: "An open collection of 3,498 high-resolution jujube leaf images from BARI, Gazipur, across five classes: healthy, chafer beetle, mealybug insect, leaf end rot, and nutritional deficiency. Includes 1,126 original and 2,372 augmented JPG images.",
+  doi: "10.17632/btbvcfz7z4.1",
+  url: "https://data.mendeley.com/datasets/btbvcfz7z4/1",
+};
+
 export const publications: Publication[] = [
   {
     title: "Measuring Accuracy of Different Machine Learning Algorithms on Expectations and Experiences of University Students",
@@ -412,4 +424,50 @@ export const projects: Project[] = [
       image: previewFiles.has(project.slug) ? `/project-previews/${project.slug}.webp` : "",
     }))
     .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))),
+];
+
+// Curated live applications displayed in the homepage engineering section.
+export const homepageLiveProjects: Project[] = [
+  ...projects.filter((project) => project.title === "FameX 24/7"),
+  {
+    title: "Spice 'N' Rice",
+    description: "An Indian restaurant website showcasing made-to-order cuisine, biriyanis, and fresh naan in Richardson, Texas.",
+    image: "",
+    categories: ["Web Development", "Hospitality"],
+    stack: ["Live Production"],
+    liveUrl: "https://yummyspicenrice.com/",
+  },
+  {
+    title: "MainStay Suites Addison-Dallas",
+    description: "An extended-stay hotel website presenting apartment-style suites in Addison, Texas, near the Dallas Tollway.",
+    image: "",
+    categories: ["Web Development", "Hospitality"],
+    stack: ["Live Production"],
+    liveUrl: "https://mainstaysuitesaddison.com/",
+  },
+  {
+    title: "Magneto Solution",
+    description: "A marketing services website bringing together strategy, creative services, digital execution, and campaign performance.",
+    image: "",
+    categories: ["Web Development", "Business"],
+    stack: ["Live Production"],
+    liveUrl: "https://magnetosolution.com/",
+  },
+  {
+    title: "HotelOS",
+    description: "A property management portal for hotel operations, with a dedicated sign-in for authorized staff.",
+    image: "",
+    categories: ["Business Tools", "Hospitality"],
+    stack: ["Live Production"],
+    liveUrl: "https://pms.famenetworks.net/login",
+  },
+  {
+    title: "Fame Inventory Management",
+    description: "A dedicated inventory management application for Fame Networks.",
+    image: "",
+    categories: ["Business Tools", "Inventory"],
+    stack: ["Live Production"],
+    liveUrl: "https://inventory.famenetworks.net/",
+  },
+  ...projects.filter((project) => project.title === "Bombastic IELTS"),
 ];

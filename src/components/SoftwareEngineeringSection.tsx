@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Code2, CodeXml, ExternalLink } from "lucide-react";
 import { Link } from "./PortfolioLink";
-import { projects, softwareExperience, softwareTechnologies } from "../data/portfolio";
+import { homepageLiveProjects, projects, softwareExperience, softwareTechnologies } from "../data/portfolio";
 
 const featuredSoftwareTitles = new Set([
   "Upasham Plus",
@@ -15,9 +15,10 @@ const featuredSoftwareProjects = projects.filter((project) => featuredSoftwareTi
 
 type Props = {
   tone?: "white" | "cream";
+  liveOnly?: boolean;
 };
 
-export default function SoftwareEngineeringSection({ tone = "white" }: Props) {
+export default function SoftwareEngineeringSection({ tone = "white", liveOnly = false }: Props) {
   return (
     <section
       id="software-engineering"
@@ -87,12 +88,12 @@ export default function SoftwareEngineeringSection({ tone = "white" }: Props) {
         </div>
 
         <div className="se-projects-header">
-          <h3>Practical software applications &amp; repositories</h3>
-          <span>Selected production builds and GitHub codebases</span>
+          <h3>{liveOnly ? "Live software applications" : "Practical software applications & repositories"}</h3>
+          <span>{liveOnly ? "Published applications you can explore" : "Selected production builds and GitHub codebases"}</span>
         </div>
 
-        <div className="se-projects-grid">
-          {featuredSoftwareProjects.map((project) => (
+        <div className={liveOnly ? "se-projects-grid se-live-projects" : "se-projects-grid"}>
+          {(liveOnly ? homepageLiveProjects : featuredSoftwareProjects).map((project) => (
             <article className="about-selected-card se-project-card" key={project.title}>
               <div className="meta">
                 {project.categories.map((cat) => (

@@ -1,9 +1,9 @@
 ---
 import Layout from "../Layout.astro";
 import PublicationsPage from "../../src/pages/PublicationsPage";
-import { links, personId, personJsonLd, profile, publications, siteUrl } from "../../src/data/portfolio";
+import { links, personId, personJsonLd, profile, publications, researchDataset, siteUrl } from "../../src/data/portfolio";
 
-const description = `All ${publications.length} listed Springer & IEEE publications by Md. Sanwarul Islam (Sanwar Islam), including DOIs, co-authors, and the ICDMIS 2024 Best Paper Award.`;
+const description = `Explore ${publications.length} listed Springer and IEEE publications and a Mendeley Data research dataset by Md. Sanwarul Islam, including DOIs, co-authors, and the ICDMIS 2024 Best Paper Award.`;
 
 const mapAuthor = (rawName: string) => {
   const name = rawName.trim();
@@ -26,12 +26,12 @@ const jsonLd = {
       about: { "@id": personId },
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: publications.length,
-        itemListElement: publications.map((pub, index) => ({
+        numberOfItems: publications.length + 1,
+        itemListElement: [...publications, researchDataset].map((pub, index) => ({
           "@type": "ListItem",
           position: index + 1,
           item: {
-            "@type": "ScholarlyArticle",
+            "@type": pub === researchDataset ? "Dataset" : "ScholarlyArticle",
             headline: pub.title,
             name: pub.title,
             datePublished: pub.year,
