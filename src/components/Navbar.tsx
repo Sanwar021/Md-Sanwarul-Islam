@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { links, profile } from "../data/portfolio";
 import "./navigation.css";
 
-const pages = ["Home", "About", "Research", "Publications", "Projects", "Games"];
+const pages = ["Home", "About", "Research", "Publications", "Projects"];
 const path = (name: string) => name === "Home" ? "/" : "/" + name.toLowerCase();
 
 export default function Navbar({ pathname = "/" }: { pathname?: string }) {
