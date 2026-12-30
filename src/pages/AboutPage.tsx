@@ -351,7 +351,19 @@ export default function AboutPage() {
 
       <section className="section about-story-section">
         <div className="container about-story-grid">
-          <div className="about-section-intro"><span className="eyebrow">Who I am</span><h2>Software engineering. Research rigor.</h2></div>
+          <div className="about-section-intro">
+            <span className="eyebrow">Who I am</span>
+            <h2>Software engineering. Research rigor.</h2>
+            <img
+              className="about-story-portrait"
+              src="/sanwar-about-portrait.webp"
+              alt="Md. Sanwarul Islam standing in front of a painted tropical mural"
+              width={840}
+              height={980}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div className="about-story-copy">
             <p className="about-story-lead">I am Md. Sanwarul Islam (also known professionally as Sanwar Islam and Sanwarul Islam), a Bangladesh-based Software Engineer, AI/ML Engineer, and researcher educated in Computer Science and Engineering at East West University.</p>
             <p>In software engineering, I build full-stack web applications and frontend systems with React, TypeScript, Next.js, Astro, Go, PostgreSQL, and Firebase—serving as a Software Engineer at Fame IT Networks LTD and previously as a Full-Stack Developer at Softvence, including work across Upasham Plus healthcare workflows and production web platforms.</p>

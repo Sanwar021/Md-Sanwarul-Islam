@@ -741,8 +741,16 @@ h1, h2 { text-wrap: balance; }
 .about-metrics-grid span { margin-top: 5px; color: #dbe6e4; }
 
 .about-story-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(60px, 9vw, 130px); align-items: start; }
-.about-section-intro { position: sticky; top: 125px; }
+.about-story-portrait {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin-top: clamp(22px, 3vw, 32px);
+  border: 1px solid #d7dbd8;
+  border-radius: 6px;
+}
 .about-story-copy { color: var(--muted); font-size: 1.04rem; }
+.about-story-copy > p + p { margin-top: 0.75em; }
 .about-story-lead { color: var(--ink); font: 400 clamp(1.25rem, 2vw, 1.65rem)/1.55 var(--font-caudex); }
 .about-values { margin-top: 38px; border-top: 1px solid #d7dbd8; }
 .about-values > div { display: grid; grid-template-columns: 45px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid #d7dbd8; }
@@ -1271,7 +1279,6 @@ h1, h2 { text-wrap: balance; }
   .about-profile-copy { max-width: 700px; }
   .about-profile-visual { width: min(calc(100% - 38px), 460px); justify-self: center; margin-top: 12px; }
   .about-story-grid, .about-skills-heading, .about-goal-grid { grid-template-columns: 1fr; }
-  .about-section-intro { position: static; }
   .about-story-grid, .about-skills-heading, .about-goal-grid { gap: 42px; }
   .about-metrics-grid { grid-template-columns: repeat(2, 1fr); }
   .about-metrics-grid > div:nth-child(2) { border-right: 0; }
