@@ -318,11 +318,10 @@ export const profile = {
     url: "https://famenetworks.net/",
   },
   shortBio:
-    "Meet Md. Sanwarul Islam, also known as Sanwar Islam — a Software Engineer, AI/ML Engineer and researcher from Bangladesh, educated at East West University.",
+    "Md. Sanwarul Islam builds production software with international standards in mind and researches medical AI, computer vision, and sustainable machine learning.",
   bioParagraphs: [
-    "Md. Sanwarul Islam, also known as Sanwar Islam, is a Bangladesh-based Software Engineer, AI/ML Engineer and researcher with a Computer Science and Engineering background from East West University. His professional work and interests span software engineering, web development, artificial intelligence, machine learning, computer vision, medical AI and sustainable computing.",
-    "In software engineering, he builds production web, telemedicine, and business software systems using React, TypeScript, JavaScript, Next.js, Astro, Go, and PostgreSQL—working as a Software Engineer at Fame IT Networks LTD and previously as a Full-Stack Developer at Softvence.",
-    `In AI and machine learning research, he has ${publications.length} listed publications across Springer and IEEE venues in medical AI, computer vision, and green machine learning, recognized with the Best Paper Award at ICDMIS 2024.`,
+    "I build production software for web, healthcare, and business applications, with international standards in mind. I’m a Software Engineer at Fame IT Networks LTD and previously worked as a Full-Stack Developer at Softvence.",
+    `My research spans medical AI, computer vision, and sustainable machine learning, with ${publications.length} publications across Springer and IEEE venues. My team received the Best Paper Award at ICDMIS 2024.`,
   ],
   knowsAbout: [
     "Software Engineering",
