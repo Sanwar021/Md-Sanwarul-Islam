@@ -1924,7 +1924,11 @@ h1, h2 { letter-spacing: 0; }
 }
 
 /* Cross-viewport responsive refinement, carousels, touch targets, chatbot, and games */
-.reference-portrait,
+.reference-portrait {
+  object-position: center bottom;
+  filter: saturate(.8) brightness(1.035) contrast(1.06);
+}
+
 .about-profile-frame img {
   object-position: center 18%;
 }

@@ -1,9 +1,9 @@
 import catalog from "./github-projects.json";
 
 export const siteUrl = "https://md-sanwarul-islam.vercel.app";
-export const primaryPortraitPath = "/sanwar-home-portrait.jpg";
-export const primaryPortraitWidth = 1206;
-export const primaryPortraitHeight = 1414;
+export const primaryPortraitPath = "/sanwar-home-portrait-wide.jpg";
+export const primaryPortraitWidth = 1500;
+export const primaryPortraitHeight = 2000;
 export const primaryPortraitUrl = `${siteUrl}${primaryPortraitPath}`;
 
 export const links = {
