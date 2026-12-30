@@ -9,111 +9,43 @@ body > #root { width:calc(100vw - var(--rail-width)); max-width:calc(100vw - var
   place-items:center;
   padding:0;
   pointer-events:none;
-  background:#02160d;
+  background:#151319;
   overflow:hidden;
   opacity:0;
   transition:opacity .22s ease;
 }
 #route-veil.visible { opacity:1; }
 .loading-veil-shell {
-  position:relative;
   width:100%;
   height:100%;
-  padding:clamp(14px, 3vw, 24px);
+  padding:clamp(16px, 5vw, 48px);
   display:grid;
   place-items:center;
-}
-.emerald-wave-bg {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 49%, rgba(123,64,61,.24), transparent 55%),
+    radial-gradient(circle, rgba(244,225,213,.14) .55px, transparent .85px) 0 0 / 5px 5px,
+    linear-gradient(145deg, #211d25, #131217 72%);
 }
 .loading-signature {
   position:relative;
-  z-index:1;
-  width:min(100%, 490px);
+  isolation:isolate;
+  width:min(100%, 560px);
   display:grid;
-  justify-items:center;
-  gap:6px;
-  padding:clamp(18px, 3.6vw, 28px) clamp(16px, 3.6vw, 32px) clamp(20px, 3.8vw, 30px);
-  border-radius:16px;
-  border:1.5px solid rgba(164,235,176,.55);
-  background:
-    radial-gradient(circle at 50% 18%, rgba(26,120,76,.32), transparent 58%),
-    linear-gradient(145deg, rgba(8,58,35,.9), rgba(2,24,14,.96));
-  box-shadow:
-    0 28px 80px rgba(0,0,0,.55),
-    0 0 28px rgba(42,175,104,.2),
-    inset 0 0 24px rgba(132,235,162,.1);
-  backdrop-filter:blur(10px);
+  place-items:center;
+  padding-block:clamp(16px, 5vw, 40px);
 }
 .loading-signature::before {
   content:"";
   position:absolute;
-  inset:-1px;
-  border-radius:inherit;
-  pointer-events:none;
-  border:1px solid transparent;
-  background:linear-gradient(135deg, rgba(255,233,152,.8), rgba(92,232,148,.3) 40%, rgba(255,214,104,.82) 78%, rgba(92,232,148,.45)) border-box;
-  -webkit-mask:linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
+  z-index:-1;
+  inset:12% 0;
+  border-block:1px solid rgba(247,219,207,.13);
+  transform:rotate(-8deg);
+  background:linear-gradient(90deg, transparent, rgba(237,157,139,.075), transparent);
 }
-.card-glint {
-  position:absolute;
-  pointer-events:none;
-  border-radius:999px;
-}
-.glint-top-left {
-  top:-1px;
-  left:6%;
-  width:64px;
-  height:2px;
-  background:linear-gradient(90deg, transparent, #fffbe2 50%, transparent);
-  box-shadow:0 0 12px 2px rgba(255,220,120,.85);
-}
-.glint-mid-left {
-  top:52%;
-  left:-1px;
-  width:2px;
-  height:56px;
-  background:linear-gradient(180deg, transparent, #fffbe2 50%, transparent);
-  box-shadow:0 0 12px 2px rgba(255,220,120,.85);
-}
-.glint-bottom {
-  bottom:-1px;
-  left:54%;
-  width:72px;
-  height:2px;
-  transform:translateX(-50%);
-  background:linear-gradient(90deg, transparent, #fffbe2 50%, transparent);
-  box-shadow:0 0 12px 2px rgba(255,220,120,.85);
-}
-
-.street-emblem-row {
-  position:relative;
-  z-index:2;
-  display:grid;
-  place-items:center;
-  margin-bottom:-6px;
-  opacity:0;
-  transform:translateY(-8px) scale(.92);
-}
-#route-veil.visible .street-emblem-row {
-  animation:emblem-in .32s cubic-bezier(.2,.8,.2,1) forwards;
-}
-.street-emblem-row img {
-  width:clamp(42px, 6.5vw, 56px);
-  height:auto;
-  filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));
-}
-
 .graffiti-tag-svg {
-  position:relative;
-  z-index:2;
-  width:min(100%, 426px);
+  display:block;
+  width:100%;
   height:auto;
   overflow:visible;
 }
@@ -161,7 +93,6 @@ body > #root { width:calc(100vw - var(--rail-width)); max-width:calc(100vw - var
 
 #route-veil.visible .loading-signature { animation:seal-arrive .34s ease-out both; }
 
-@keyframes emblem-in { to { opacity:1; transform:none; } }
 @keyframes splash-in { to { opacity:1; transform:scaleX(1); } }
 @keyframes crown-drop {
   0% { opacity:0; transform:translate(88px, 32px) rotate(-25deg) scale(.82); }
@@ -175,7 +106,8 @@ body > #root { width:calc(100vw - var(--rail-width)); max-width:calc(100vw - var
 @keyframes swoosh-whip { from { stroke-dashoffset:520; } to { stroke-dashoffset:0; } }
 @keyframes seal-arrive { from { opacity:.2; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
 @media(prefers-reduced-motion:reduce) {
-  .street-emblem-row, .graffiti-splash, .graffiti-crown, .graffiti-wordmark .g-letter {
+  #route-veil.visible .loading-signature { animation:none; }
+  .graffiti-splash, .graffiti-crown, .graffiti-wordmark .g-letter {
     opacity:1 !important;
     clip-path:none !important;
     transform:none !important;
